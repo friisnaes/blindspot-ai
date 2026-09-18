@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Opportunity Engine — Sådan bruger du analysen</title>
+<meta name="description" content="Brugermanual på én side: sådan får du din virksomheds AI-position på 60 sekunder — fra web-adresse til rapportudkast.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◳</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBFBF8;--paper-raised:#FFFFFF;--paper-dim:#F4F3EE;
+  --ink:#191B1E;--ink-soft:#43474D;--grey:#71767D;--faint:#A6A9AC;
+  --line:#E7E5DE;--line-strong:#D6D3CA;
+  --petrol:#1F5A52;--petrol-deep:#153F3A;--petrol-wash:#EDF2F0;
+  --amber:#9A7222;
+  --serif:'Fraunces',Georgia,serif;--sans:'Instrument Sans',system-ui,sans-serif;
+  --r:3px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--paper-dim);color:var(--ink);-webkit-font-smoothing:antialiased;padding:24px 12px}
+.page{background:var(--paper);width:210mm;min-height:297mm;margin:0 auto;padding:16mm 17mm 13mm;border:1px solid var(--line);box-shadow:0 24px 48px -32px rgba(25,27,30,.25);display:flex;flex-direction:column}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.15;letter-spacing:-.01em}
+p{color:var(--ink-soft)}
+
+.head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--ink);padding-bottom:5mm;margin-bottom:6mm}
+.brand{font-family:var(--serif);font-size:12pt}
+.brand em{font-style:italic;color:var(--petrol)}
+.doc-type{font-family:var(--serif);font-style:italic;font-size:9.5pt;color:var(--grey)}
+
+.title h1{font-size:22pt;margin-bottom:2.5mm}
+.title h1 em{font-style:italic;font-weight:300}
+.lead{font-size:10pt;line-height:1.6;max-width:150mm;margin-bottom:6mm}
+
+.steps{border-top:1px solid var(--line);margin-bottom:6mm}
+.step{display:grid;grid-template-columns:9mm 44mm 1fr;gap:5mm;padding:3.6mm 0;border-bottom:1px solid var(--line);align-items:baseline}
+.step-n{font-family:var(--serif);font-style:italic;color:var(--petrol);font-size:11pt}
+.step h3{font-size:11pt}
+.step p{font-size:9pt;line-height:1.55}
+.step p b{font-weight:600;color:var(--ink)}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin-bottom:6mm}
+.box{background:var(--paper-raised);border:1px solid var(--line);border-radius:var(--r);padding:5mm 5.5mm}
+.box.featured{border-color:var(--petrol)}
+.box h3{font-size:11pt;margin-bottom:1mm}
+.box .for{font-family:var(--serif);font-style:italic;font-size:8.5pt;color:var(--grey);margin-bottom:2.5mm}
+.box ul{list-style:none}
+.box li{font-size:8.8pt;color:var(--ink-soft);padding:1.7mm 0;border-top:1px solid var(--line);line-height:1.45}
+.box li b{font-weight:600;color:var(--ink)}
+.box li .seal{color:var(--amber);font-size:8pt}
+.price-line{font-family:var(--serif);font-size:11pt;margin-top:2.5mm;padding-top:2.5mm;border-top:1px solid var(--line)}
+.price-line small{font-family:var(--sans);font-size:8pt;color:var(--grey)}
+.price-line .strike{color:var(--faint);text-decoration:line-through;font-size:8.5pt;font-family:var(--sans)}
+
+.tips{margin-bottom:6mm}
+.tips h2{font-size:12.5pt;margin-bottom:2.5mm}
+.tip-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5mm}
+.tip{border-top:2px solid var(--petrol);padding-top:2.5mm}
+.tip h3{font-size:9.5pt;font-family:var(--sans);font-weight:600;margin-bottom:1mm}
+.tip p{font-size:8.6pt;line-height:1.5}
+
+.foot{margin-top:auto;border-top:1px solid var(--ink);padding-top:3.5mm;display:flex;justify-content:space-between;gap:6mm;font-size:8.5pt;color:var(--grey);align-items:baseline}
+.foot .fb{font-family:var(--serif);color:var(--ink-soft)}
+.foot .fb em{color:var(--petrol);font-style:italic}
+
+.back{max-width:210mm;margin:0 auto 10px;font-size:.85rem}
+.back a{color:var(--petrol);text-decoration:none}
+.back a:hover{text-decoration:underline}
+@media print{
+  body{background:#fff;padding:0}
+  .back{display:none}
+  .page{box-shadow:none;border:none;width:auto;min-height:auto;margin:0}
+  @page{size:A4;margin:0}
+}
+@media(max-width:840px){
+  .page{width:auto;min-height:auto;padding:8mm 6mm}
+  .step{grid-template-columns:8mm 1fr}
+  .step p{grid-column:2}
+  .duo,.tip-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<p class="back"><a href="index.html">← Tilbage til analysen</a></p>
+<div class="page">
+
+  <div class="head">
+    <span class="brand">AI Opportunity <em>Engine</em></span>
+    <span class="doc-type">Brugermanual · én side</span>
+  </div>
+
+  <div class="title">
+    <h1>Fra web-adresse til AI-position <em>på 60 sekunder</em></h1>
+  </div>
+  <p class="lead">Analysen giver ledelsen ét klart billede af virksomhedens AI-position: en samlet readiness-score, de kritiske risici og de muligheder, der har tal på. Sådan bruger du den — fire trin, ingen forberedelse.</p>
+
+  <div class="steps">
+    <div class="step">
+      <span class="step-n">1.</span>
+      <h3>Indsæt jeres web-adresse</h3>
+      <p>Skriv virksomhedens domæne i feltet på forsiden — fx <b>jeresvirksomhed.dk</b> — og tryk »Se jeres position«. Ingen formular, intet kreditkort, ingen ventetid.</p>
+    </div>
+    <div class="step">
+      <span class="step-n">2.</span>
+      <h3>Kalibrér med tre valg</h3>
+      <p>Vælg branche, antal ansatte og det, der fylder mest i ledelsen lige nu. De tre valg sikrer, at estimatet rammer jeres virkelighed — ikke et gennemsnit. Stadig ingen kontaktoplysninger.</p>
+    </div>
+    <div class="step">
+      <span class="step-n">3.</span>
+      <h3>Analysen kører</h3>
+      <p>Motoren kalibrerer jeres profil mod benchmark for branchen og matcher <b>214 risiko- og mulighedsmønstre</b> fra sammenlignelige virksomheder. Det tager under et minut.</p>
+    </div>
+    <div class="step">
+      <span class="step-n">4.</span>
+      <h3>Læs rapportudkastet</h3>
+      <p>I får jeres <b>AI Readiness Score</b>, to åbnede kritiske risici og én mulighed med værdiestimat i timer og kroner. Resten af rapporten er forseglet — den findes allerede og åbnes med Premium.</p>
+    </div>
+  </div>
+
+  <div class="duo">
+    <div class="box">
+      <h3>Estimat — gratis</h3>
+      <p class="for">Til jer, der vil se, hvad der er på spil</p>
+      <ul>
+        <li><b>AI Readiness Score</b> med to åbne dimensioner</li>
+        <li>To kritiske risici, åbnet — den øverste altid branchespecifik</li>
+        <li>Én mulighed med estimeret årlig værdi</li>
+        <li>E-mail åbner én forseglet dimension mere og gemmer udkastet</li>
+        <li>Konkurrent-felt: indsæt en konkurrents adresse og se jeres score side om side <span class="seal">(deres åbnes i Premium)</span></li>
+      </ul>
+      <div class="price-line">0 kr. <small>— med det samme</small></div>
+    </div>
+    <div class="box featured">
+      <h3>Premium-rapport</h3>
+      <p class="for">Til ledelser, der skal træffe en beslutning</p>
+      <ul>
+        <li>Alle <b>fem dimensioner</b> beregnet på jeres egne oplysninger</li>
+        <li>Fuldt risikokatalog, 12–18 fund</li>
+        <li>8–12 use cases med business case</li>
+        <li>Prioriteret 12-måneders roadmap + konkurrentbillede</li>
+        <li>Bestyrelses-side, klar til næste møde</li>
+        <li><b>60 min. gennemgang</b> med senior rådgiver</li>
+      </ul>
+      <div class="price-line">4.995 kr. <small>ekskl. moms</small> · <span class="strike">7.995 kr.</span> <small>introduktionspris</small></div>
+    </div>
+  </div>
+
+  <div class="tips">
+    <h2>Godt at vide</h2>
+    <div class="tip-row">
+      <div class="tip">
+        <h3>Estimat, ikke facitliste</h3>
+        <p>Det gratis resultat er kalibreret mod branchedata — præcist nok til at vise, hvad der er på spil. Dybden om netop jeres virksomhed ligger i Premium-rapporten.</p>
+      </div>
+      <div class="tip">
+        <h3>Jeres oplysninger</h3>
+        <p>Bruges alene til at generere analysen og deles ikke med tredjepart. I kan til enhver tid bede om at få dem slettet.</p>
+      </div>
+      <div class="tip">
+        <h3>Vil I eksekvere?</h3>
+        <p>Strategiforløbet bygger på Premium-rapporten: workshop med direktionen, kvartalsvis re-scan og sparring på de svære prioriteringer. Pris efter aftale.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span class="fb">AI Opportunity <em>Engine</em> — Karakter · Disciplin · Klarhed</span>
+    <span>© 2026 · friisnaes.com</span>
+  </div>
+
+</div>
+</body>
+</html>
