@@ -3,2096 +3,879 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Opportunity Engine — Forstå din virksomheds AI-position</title>
+<title>AI Opportunity Engine — Find din virksomheds AI-blinde vinkel</title>
+<meta name="description" content="Indsæt jeres web-adresse og få et klart billede af virksomhedens AI-position på 60 sekunder. Readiness-score, risici og muligheder — gratis. Fuld rapport og strategiforløb for ledelser, der vil handle.">
+<meta property="og:title" content="AI Opportunity Engine — Find din virksomheds AI-blinde vinkel">
+<meta property="og:description" content="Et klart billede af jeres AI-position på 60 sekunder. Gratis estimat — fuld rapport når I er klar til at handle.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="da_DK">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◳</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg-base:#07090F;--bg-surface:#0B0E16;--bg-card:#0F1520;--bg-elevated:#141C2B;--bg-hover:#1A2438;
-  --border-subtle:#172030;--border-default:#1E2D42;--border-emphasis:#28405F;
-  --text-primary:#EEF2FF;--text-secondary:#8B9EC5;--text-muted:#4B5C7A;--text-inverse:#07090F;
-  --accent:#14B8A6;--accent-light:#2DD4BF;--accent-glow:rgba(20,184,166,0.18);--accent-dim:rgba(20,184,166,0.07);
-  --blue:#3B82F6;--blue-light:#60A5FA;--blue-glow:rgba(59,130,246,0.15);--blue-dim:rgba(59,130,246,0.08);
-  --red:#EF4444;--red-light:#F87171;--red-dim:rgba(239,68,68,0.1);
-  --amber:#F59E0B;--amber-light:#FCD34D;--amber-dim:rgba(245,158,11,0.1);
-  --green:#10B981;--green-light:#34D399;--green-dim:rgba(16,185,129,0.1);
-  --purple:#8B5CF6;--purple-light:#A78BFA;--purple-dim:rgba(139,92,246,0.1);
-  --font-d:'Bricolage Grotesque',system-ui,sans-serif;
-  --font-b:'Figtree',system-ui,sans-serif;
-  --font-m:'DM Mono',monospace;
-  --r-sm:6px;--r-md:10px;--r-lg:16px;--r-xl:24px;
+:root{
+  --paper:#FBFBF8;--paper-raised:#FFFFFF;--paper-dim:#F4F3EE;
+  --ink:#191B1E;--ink-soft:#43474D;--grey:#71767D;--faint:#A6A9AC;
+  --line:#E7E5DE;--line-strong:#D6D3CA;
+  --petrol:#1F5A52;--petrol-deep:#153F3A;--petrol-wash:#EDF2F0;
+  --risk:#A8432E;--risk-wash:#F7EEEA;--amber:#9A7222;--amber-wash:#F6F1E5;--green:#2E6E4A;
+  --serif:'Fraunces',Georgia,serif;--sans:'Instrument Sans',system-ui,sans-serif;
+  --r:3px;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:var(--font-b);background:var(--bg-base);color:var(--text-primary);line-height:1.6;font-size:15px;-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
-h1,h2,h3,h4,h5,h6{font-family:var(--font-d);font-weight:700;line-height:1.15;color:var(--text-primary)}
-p{color:var(--text-secondary);line-height:1.75}
-a{color:var(--accent-light);text-decoration:none;transition:color .2s}
-a:hover{color:var(--text-primary)}
-::-webkit-scrollbar{width:5px;height:5px}
-::-webkit-scrollbar-track{background:transparent}
-::-webkit-scrollbar-thumb{background:var(--border-emphasis);border-radius:100px}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.12;letter-spacing:-.01em}
+p{color:var(--ink-soft)}
+a{color:var(--petrol);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font-family:var(--sans);cursor:pointer}
+:focus-visible{outline:2px solid var(--petrol);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+::selection{background:var(--petrol-wash)}
 
-/* Layout */
-.container{max-width:1200px;margin:0 auto;padding:0 24px}
-.container-sm{max-width:820px;margin:0 auto;padding:0 24px}
-.container-xs{max-width:560px;margin:0 auto;padding:0 24px}
-.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-@media(max-width:900px){.g2,.g3,.g4{grid-template-columns:1fr}}
-@media(max-width:768px){.hide-m{display:none!important}}
+.wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+.wrap-narrow{max-width:720px;margin:0 auto;padding:0 24px}
 
-/* Screens */
-.screen{display:none;min-height:100vh}
+.screen{display:none}
 .screen.active{display:block}
-#screen-analyzing.active,#screen-login.active{display:flex}
 
-/* ——— NAV ——— */
-.nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:60px;background:rgba(7,9,15,.9);backdrop-filter:blur(24px);border-bottom:1px solid var(--border-subtle)}
-.nav-inner{display:flex;align-items:center;justify-content:space-between;height:100%;max-width:1200px;margin:0 auto;padding:0 24px}
-.nav-logo{display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
-.nav-logo-mark{width:30px;height:30px;background:linear-gradient(135deg,var(--accent),var(--blue));border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800;color:#000;font-family:var(--font-m)}
-.nav-logo-name{font-family:var(--font-d);font-weight:700;font-size:.9375rem;letter-spacing:-.01em}
-.nav-logo-name span{color:var(--accent-light)}
-.nav-links{display:flex;align-items:center;gap:28px}
-.nav-links a{font-size:.875rem;font-weight:500;color:var(--text-secondary);transition:color .2s}
-.nav-links a:hover{color:var(--text-primary)}
-.nav-actions{display:flex;align-items:center;gap:10px}
+/* ── Nav ── */
+.nav{position:sticky;top:0;z-index:50;background:rgba(251,251,248,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1060px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:var(--serif);font-size:1.05rem;color:var(--ink);letter-spacing:-.01em;cursor:pointer;background:none;border:none}
+.logo em{font-style:italic;color:var(--petrol)}
+.nav-links{display:flex;gap:26px;align-items:center}
+.nav-links a{color:var(--ink-soft);font-size:.9rem}
+.nav-links a:hover{color:var(--ink);text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:var(--r);font-size:.95rem;font-weight:500;padding:12px 22px;border:1px solid transparent;transition:background .15s,color .15s,border-color .15s;text-decoration:none}
+.btn:hover{text-decoration:none}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-ink:hover{background:#000}
+.btn-petrol{background:var(--petrol);color:#fff}
+.btn-petrol:hover{background:var(--petrol-deep)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+.btn-ghost:hover{background:var(--paper-dim)}
+.btn-sm{padding:9px 16px;font-size:.875rem}
+.btn-lg{padding:15px 28px;font-size:1rem}
 
-/* ——— BUTTONS ——— */
-.btn{display:inline-flex;align-items:center;gap:8px;padding:0 20px;height:40px;border-radius:var(--r-md);font-family:var(--font-b);font-size:.875rem;font-weight:600;border:none;cursor:pointer;transition:all .2s;text-decoration:none;white-space:nowrap;line-height:1}
-.btn-lg{height:50px;padding:0 28px;font-size:.9375rem;border-radius:var(--r-lg)}
-.btn-xl{height:56px;padding:0 36px;font-size:1rem;border-radius:var(--r-lg)}
-.btn-sm{height:32px;padding:0 14px;font-size:.8125rem;border-radius:var(--r-sm)}
-.btn-primary{background:var(--accent);color:#000}
-.btn-primary:hover{background:var(--accent-light);transform:translateY(-1px);box-shadow:0 6px 24px var(--accent-glow);color:#000}
-.btn-blue{background:var(--blue);color:#fff}
-.btn-blue:hover{background:var(--blue-light);transform:translateY(-1px);color:#fff}
-.btn-secondary{background:var(--bg-elevated);color:var(--text-primary);border:1px solid var(--border-default)}
-.btn-secondary:hover{background:var(--bg-hover);border-color:var(--border-emphasis);transform:translateY(-1px);color:var(--text-primary)}
-.btn-ghost{background:transparent;color:var(--text-secondary);border:1px solid transparent}
-.btn-ghost:hover{background:var(--bg-elevated);color:var(--text-primary);border-color:var(--border-subtle)}
-.btn-outline{background:transparent;color:var(--accent-light);border:1px solid rgba(20,184,166,.3)}
-.btn-outline:hover{background:var(--accent-dim);border-color:var(--accent);color:var(--accent-light)}
-.btn-full{width:100%;justify-content:center}
+/* ── Hero ── */
+.hero{padding:88px 0 72px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center}
+.hero h1{font-size:clamp(2.3rem,4.6vw,3.4rem);font-weight:400;margin-bottom:22px}
+.hero h1 em{font-style:italic;font-weight:300}
+.hero-lead{font-size:1.125rem;max-width:44ch;margin-bottom:34px}
+.url-form{display:flex;gap:10px;max-width:520px}
+.url-input{flex:1;border:1px solid var(--line-strong);background:var(--paper-raised);border-radius:var(--r);padding:14px 16px;font-size:1rem;font-family:var(--sans);color:var(--ink)}
+.url-input::placeholder{color:var(--faint)}
+.url-input:focus{outline:2px solid var(--petrol);outline-offset:0;border-color:var(--petrol)}
+.hero-note{font-size:.85rem;color:var(--grey);margin-top:14px}
+.hero-note b{color:var(--ink-soft);font-weight:500}
 
-/* ——— CARDS ——— */
-.card{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--r-lg);padding:24px;transition:border-color .2s,box-shadow .2s}
-.card:hover{border-color:var(--border-default)}
-.card-accent{border-color:rgba(20,184,166,.2);background:linear-gradient(135deg,var(--bg-card) 0%,rgba(20,184,166,.025) 100%)}
-.card-blue{border-color:rgba(59,130,246,.2);background:linear-gradient(135deg,var(--bg-card) 0%,rgba(59,130,246,.03) 100%)}
+/* Report miniature (hero visual) */
+.mini-report{background:var(--paper-raised);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 1px 0 var(--line),0 24px 48px -32px rgba(25,27,30,.25);padding:30px 30px 26px;position:relative;transform:rotate(.4deg)}
+.mini-report::after{content:"";position:absolute;inset:auto 12px -10px 12px;height:10px;background:var(--paper-dim);border:1px solid var(--line);border-top:none;border-radius:0 0 var(--r) var(--r);z-index:-1}
+.mini-kicker{font-family:var(--serif);font-style:italic;font-size:.85rem;color:var(--grey);margin-bottom:6px}
+.mini-title{font-family:var(--serif);font-size:1.25rem;margin-bottom:18px}
+.mini-score-row{display:flex;align-items:baseline;gap:12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin-bottom:16px}
+.mini-score{font-family:var(--serif);font-size:2.6rem;line-height:1;color:var(--petrol)}
+.mini-score-cap{font-size:.85rem;color:var(--grey)}
+.mini-line{display:flex;justify-content:space-between;font-size:.85rem;padding:7px 0;color:var(--ink-soft)}
+.mini-line + .mini-line{border-top:1px solid var(--line)}
+.mini-locked{color:var(--faint)}
+.mini-locked .seal{color:var(--amber)}
+.seal{font-size:.8rem}
 
-/* ——— BADGES ——— */
-.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:100px;font-size:.75rem;font-weight:600}
-.badge-accent{background:var(--accent-dim);color:var(--accent-light);border:1px solid rgba(20,184,166,.2)}
-.badge-blue{background:var(--blue-dim);color:var(--blue-light);border:1px solid rgba(59,130,246,.2)}
-.badge-red{background:var(--red-dim);color:var(--red-light);border:1px solid rgba(239,68,68,.2)}
-.badge-amber{background:var(--amber-dim);color:var(--amber-light);border:1px solid rgba(245,158,11,.2)}
-.badge-green{background:var(--green-dim);color:var(--green-light);border:1px solid rgba(16,185,129,.2)}
-.badge-purple{background:var(--purple-dim);color:var(--purple-light);border:1px solid rgba(139,92,246,.2)}
-.badge-muted{background:rgba(75,92,122,.15);color:var(--text-secondary);border:1px solid rgba(75,92,122,.2)}
+section{padding:72px 0}
+section + section{border-top:1px solid var(--line)}
+.kicker{font-family:var(--serif);font-style:italic;color:var(--petrol);font-size:1rem;margin-bottom:10px}
+.sec-h{font-size:clamp(1.7rem,3vw,2.2rem);margin-bottom:16px;max-width:24ch}
+.sec-lead{max-width:56ch;margin-bottom:40px}
 
-/* ——— FORMS ——— */
-.form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
-.form-label{font-size:.8125rem;font-weight:600;color:var(--text-secondary)}
-.form-label span{color:var(--red-light)}
-.form-input,.form-select{background:var(--bg-surface);border:1px solid var(--border-default);border-radius:var(--r-md);padding:0 14px;height:44px;font-family:var(--font-b);font-size:.9375rem;color:var(--text-primary);outline:none;transition:border-color .2s,box-shadow .2s;width:100%}
-.form-input:focus,.form-select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-dim)}
-.form-input::placeholder{color:var(--text-muted)}
-.form-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238B9EC5' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;cursor:pointer;background-color:var(--bg-surface)}
-.form-select option{background:var(--bg-card)}
-.form-check{display:flex;align-items:flex-start;gap:10px;background:var(--bg-surface);border:1px solid var(--border-default);border-radius:var(--r-md);padding:14px;cursor:pointer}
-.form-check input{width:16px;height:16px;accent-color:var(--accent);flex-shrink:0;margin-top:2px;cursor:pointer}
-.form-hint{font-size:.75rem;color:var(--text-muted);margin-top:4px}
+/* ── Shifts ── */
+.shift-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--paper-raised)}
+.shift{padding:28px 26px}
+.shift + .shift{border-left:1px solid var(--line)}
+.shift h3{font-size:1.15rem;margin-bottom:10px}
+.shift p{font-size:.95rem;color:var(--ink-soft)}
+.shift .since{font-size:.8rem;color:var(--grey);margin-top:14px;font-style:italic;font-family:var(--serif)}
 
-/* ——— PROGRESS ——— */
-.progress{height:3px;background:var(--border-subtle);border-radius:100px;overflow:hidden}
-.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--blue));border-radius:100px;transition:width .5s ease}
+/* ── Deliver list ── */
+.deliver{display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px}
+.d-item{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.d-item:nth-last-child(-n+2){border-bottom:none}
+.d-mark{font-family:var(--serif);font-style:italic;color:var(--petrol);flex-shrink:0;width:20px}
+.d-item h3{font-size:1.05rem;margin-bottom:4px}
+.d-item p{font-size:.92rem}
 
-/* ——— UTILS ——— */
-.flex{display:flex}.flex-col{flex-direction:column}.items-center{align-items:center}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.wrap{flex-wrap:wrap}
-.gap-4{gap:4px}.gap-8{gap:8px}.gap-12{gap:12px}.gap-16{gap:16px}.gap-20{gap:20px}.gap-24{gap:24px}.gap-32{gap:32px}.gap-40{gap:40px}
-.mb-4{margin-bottom:4px}.mb-8{margin-bottom:8px}.mb-12{margin-bottom:12px}.mb-16{margin-bottom:16px}.mb-20{margin-bottom:20px}.mb-24{margin-bottom:24px}.mb-32{margin-bottom:32px}.mb-40{margin-bottom:40px}.mb-48{margin-bottom:48px}.mb-64{margin-bottom:64px}
-.mt-4{margin-top:4px}.mt-8{margin-top:8px}.mt-12{margin-top:12px}.mt-16{margin-top:16px}.mt-24{margin-top:24px}.mt-32{margin-top:32px}.mt-auto{margin-top:auto}
-.mr-8{margin-right:8px}.ml-auto{margin-left:auto}
-.w-full{width:100%}.h-full{height:100%}
-.text-center{text-align:center}.text-right{text-align:right}
-.text-xs{font-size:.75rem}.text-sm{font-size:.875rem}.text-base{font-size:1rem}.text-lg{font-size:1.125rem}.text-xl{font-size:1.25rem}
-.text-accent{color:var(--accent-light)}.text-muted{color:var(--text-muted)}.text-secondary{color:var(--text-secondary)}.text-primary{color:var(--text-primary)}.text-red{color:var(--red-light)}.text-green{color:var(--green-light)}.text-amber{color:var(--amber-light)}.text-blue{color:var(--blue-light)}
-.font-bold{font-weight:700}.font-semibold{font-weight:600}.font-d{font-family:var(--font-d)}.font-m{font-family:var(--font-m)}
-.relative{position:relative}.absolute{position:absolute}.overflow-hidden{overflow:hidden}
-.rounded{border-radius:var(--r-md)}.rounded-lg{border-radius:var(--r-lg)}.rounded-full{border-radius:100px}
-.border-b{border-bottom:1px solid var(--border-subtle)}
-.divider{border:none;border-top:1px solid var(--border-subtle);margin:20px 0}
-.opacity-50{opacity:.5}.cursor-pointer{cursor:pointer}
-.shrink-0{flex-shrink:0}
+/* ── Pricing ladder ── */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.tier{background:var(--paper-raised);border:1px solid var(--line);border-radius:var(--r);padding:30px 28px;display:flex;flex-direction:column}
+.tier.featured{border-color:var(--petrol);box-shadow:0 20px 40px -30px rgba(21,63,58,.35)}
+.tier-name{font-family:var(--serif);font-size:1.3rem;margin-bottom:4px}
+.tier-for{font-size:.85rem;color:var(--grey);margin-bottom:18px;font-style:italic;font-family:var(--serif)}
+.tier-price{font-family:var(--serif);font-size:1.9rem;margin-bottom:2px}
+.tier-price small{font-size:.85rem;font-family:var(--sans);color:var(--grey)}
+.tier-anchor{font-size:.8rem;color:var(--grey);text-decoration:line-through;margin-bottom:18px}
+.tier ul{list-style:none;margin:0 0 26px;flex:1}
+.tier li{font-size:.9rem;color:var(--ink-soft);padding:8px 0;border-top:1px solid var(--line)}
+.tier li b{font-weight:600;color:var(--ink)}
+.tier li.na{color:var(--faint)}
 
-/* ——— ANIMATIONS ——— */
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+/* ── Cases ── */
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.case{background:var(--paper-raised);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px}
+.case-ind{font-size:.8rem;color:var(--grey);margin-bottom:10px}
+.case h3{font-size:1.1rem;margin-bottom:14px}
+.case-score{display:flex;align-items:baseline;gap:8px;border-top:1px solid var(--line);padding-top:14px;margin-bottom:12px}
+.case-score b{font-family:var(--serif);font-weight:400;font-size:1.9rem;color:var(--petrol)}
+.case-score span{font-size:.8rem;color:var(--grey)}
+.case p{font-size:.9rem}
+.case .quote{font-family:var(--serif);font-style:italic;color:var(--ink-soft);border-left:2px solid var(--petrol);padding-left:14px;margin-top:14px;font-size:.95rem}
+
+/* ── FAQ ── */
+.faq{border-top:1px solid var(--line)}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;background:none;border:none;text-align:left;padding:20px 4px;display:flex;justify-content:space-between;gap:20px;font-size:1.05rem;font-family:var(--serif);color:var(--ink)}
+.faq-q .tog{color:var(--grey);font-family:var(--sans);transition:transform .2s}
+.faq-item.open .tog{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .25s ease}
+.faq-item.open .faq-a{max-height:320px}
+.faq-a p{padding:0 4px 22px;font-size:.95rem;max-width:64ch}
+
+/* ── Footer ── */
+footer{border-top:1px solid var(--line);padding:44px 0 56px;color:var(--grey);font-size:.85rem}
+.foot-in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.foot-brand{font-family:var(--serif);color:var(--ink-soft)}
+.foot-brand em{color:var(--petrol);font-style:italic}
+
+/* ── Kalibrering ── */
+.cal{padding:72px 0 90px;min-height:70vh}
+.cal-head{margin-bottom:44px}
+.cal-domain{font-family:var(--serif);font-style:italic;color:var(--petrol)}
+.cal-q{margin-bottom:40px}
+.cal-q h3{font-size:1.2rem;margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:1px solid var(--line-strong);background:var(--paper-raised);border-radius:100px;padding:10px 18px;font-size:.92rem;color:var(--ink-soft);transition:border-color .15s,background .15s}
+.chip:hover{border-color:var(--ink)}
+.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.cal-actions{display:flex;align-items:center;gap:18px;margin-top:10px}
+.cal-hint{font-size:.85rem;color:var(--grey)}
+
+/* ── Analyse ── */
+.ana{min-height:80vh;display:flex;align-items:center;padding:60px 0}
+.ana-sheet{background:var(--paper-raised);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 30px 60px -40px rgba(25,27,30,.3);padding:44px 46px;max-width:620px;margin:0 auto;width:100%}
+.ana-kicker{font-family:var(--serif);font-style:italic;color:var(--grey);font-size:.9rem;margin-bottom:6px}
+.ana-title{font-family:var(--serif);font-size:1.5rem;margin-bottom:30px}
+.ana-steps{border-top:1px solid var(--line)}
+.ana-step{display:flex;gap:14px;padding:13px 2px;border-bottom:1px solid var(--line);font-size:.95rem;color:var(--faint);align-items:baseline}
+.ana-step .st{width:16px;flex-shrink:0;text-align:center}
+.ana-step.run{color:var(--ink)}
+.ana-step.run .st{color:var(--petrol)}
+.ana-step.done{color:var(--ink-soft)}
+.ana-step.done .st{color:var(--green)}
+.ana-foot{margin-top:24px;font-size:.85rem;color:var(--grey);font-style:italic;font-family:var(--serif)}
 @keyframes spin{to{transform:rotate(360deg)}}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.92)}}
-@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
-@keyframes gradientFlow{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
-@keyframes dotPulse{0%,80%,100%{opacity:0}40%{opacity:1}}
+.spinner{display:inline-block;animation:spin 1.1s linear infinite}
 
-.fade-in{animation:fadeIn .5s ease forwards}
-.fade-up{animation:fadeUp .6s ease forwards}
-.fade-up-1{animation:fadeUp .6s ease .1s both}
-.fade-up-2{animation:fadeUp .6s ease .2s both}
-.fade-up-3{animation:fadeUp .6s ease .3s both}
-.fade-up-4{animation:fadeUp .6s ease .4s both}
+/* ── Resultat ── */
+.res{padding:64px 0 90px}
+.res-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:36px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.res-head .kicker{margin-bottom:6px}
+.res-head h1{font-size:clamp(1.8rem,3.4vw,2.5rem)}
+.res-meta{font-size:.85rem;color:var(--grey);text-align:right}
+.res-grid{display:grid;grid-template-columns:340px 1fr;gap:44px;align-items:start}
+.score-card{background:var(--paper-raised);border:1px solid var(--line);border-radius:var(--r);padding:30px 28px;position:sticky;top:84px}
+.score-big{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+.score-big b{font-family:var(--serif);font-weight:400;font-size:4rem;line-height:1;color:var(--petrol)}
+.score-big span{color:var(--grey);font-size:.95rem}
+.score-verdict{font-family:var(--serif);font-style:italic;font-size:1.05rem;color:var(--ink-soft);margin-bottom:22px}
+.dim{margin-bottom:14px}
+.dim-top{display:flex;justify-content:space-between;font-size:.85rem;margin-bottom:5px}
+.dim-top span:last-child{color:var(--grey)}
+.dim-bar{height:4px;background:var(--paper-dim);border-radius:2px;overflow:hidden}
+.dim-fill{height:100%;background:var(--petrol);border-radius:2px;width:0;transition:width .8s ease}
+.dim.locked .dim-top{color:var(--faint)}
+.dim.locked .dim-fill{background:var(--line-strong)}
+.score-note{font-size:.8rem;color:var(--grey);border-top:1px solid var(--line);padding-top:14px;margin-top:8px}
 
-/* ═══════════════════════════════════════════════
-   SCREEN: LANDING
-   ═══════════════════════════════════════════════ */
-#screen-landing{background:var(--bg-base)}
+.res-sec{margin-bottom:40px}
+.res-sec > h2{font-size:1.4rem;margin-bottom:6px}
+.res-sec > .sub{font-size:.9rem;color:var(--grey);margin-bottom:18px}
+.finding{background:var(--paper-raised);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin-bottom:12px}
+.finding-top{display:flex;justify-content:space-between;gap:14px;align-items:baseline;margin-bottom:6px}
+.finding-top h3{font-size:1.02rem;font-family:var(--sans);font-weight:600}
+.tag{font-size:.75rem;padding:3px 10px;border-radius:100px;white-space:nowrap}
+.tag-risk{background:var(--risk-wash);color:var(--risk)}
+.tag-amber{background:var(--amber-wash);color:var(--amber)}
+.tag-opp{background:var(--petrol-wash);color:var(--petrol)}
+.finding p{font-size:.92rem}
+.finding .val{font-size:.85rem;color:var(--petrol);margin-top:8px;font-weight:500}
+.locked-row{display:flex;justify-content:space-between;gap:14px;align-items:center;border:1px dashed var(--line-strong);border-radius:var(--r);padding:15px 20px;margin-bottom:10px;color:var(--faint);font-size:.95rem;background:repeating-linear-gradient(-45deg,transparent,transparent 6px,rgba(0,0,0,.012) 6px,rgba(0,0,0,.012) 12px)}
+.locked-row .seal{color:var(--amber);flex-shrink:0}
 
-/* Hero */
-.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:100px 0 80px;overflow:hidden}
-.hero-bg{position:absolute;inset:0;pointer-events:none}
-.hero-bg-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(20,184,166,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(20,184,166,.04) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at center,black 40%,transparent 80%)}
-.hero-orb-1{position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(20,184,166,.12) 0%,transparent 70%);top:-100px;right:-100px;pointer-events:none}
-.hero-orb-2{position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(59,130,246,.08) 0%,transparent 70%);bottom:100px;left:-100px;pointer-events:none}
-.hero-content{position:relative;z-index:2;max-width:780px}
+.gate{background:var(--paper-raised);border:1px solid var(--line);border-radius:var(--r);padding:26px 26px;margin-bottom:40px}
+.gate h3{font-family:var(--serif);font-size:1.2rem;margin-bottom:6px}
+.gate p{font-size:.92rem;margin-bottom:16px}
+.gate-form{display:flex;gap:10px;max-width:460px}
+.gate.done{border-color:var(--green)}
+.gate .ok{color:var(--green);font-size:.9rem;font-weight:500}
 
-.hero-tag{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border-radius:100px;background:var(--accent-dim);border:1px solid rgba(20,184,166,.2);margin-bottom:28px}
-.hero-tag-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
-.hero-tag span{font-size:.8125rem;font-weight:600;color:var(--accent-light)}
+.comp{border:1px solid var(--line);border-radius:var(--r);background:var(--paper-raised);padding:26px}
+.comp h3{font-family:var(--serif);font-size:1.2rem;margin-bottom:6px}
+.comp p{font-size:.92rem;margin-bottom:16px}
+.comp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.comp-cell{border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;font-size:.9rem}
+.comp-cell b{font-family:var(--serif);font-weight:400;font-size:1.7rem;display:block;color:var(--petrol)}
+.comp-cell.blur b{filter:blur(7px);color:var(--ink-soft)}
+.comp-cell .lbl{color:var(--grey);font-size:.8rem}
 
-.hero h1{font-size:clamp(2.4rem,5vw,4.25rem);font-weight:800;letter-spacing:-.025em;line-height:1.1;margin-bottom:24px}
-.hero h1 em{font-style:normal;background:linear-gradient(135deg,var(--accent-light),var(--blue-light));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.paywall{background:var(--petrol-deep);color:#EFF3F1;border-radius:var(--r);padding:40px 40px;margin-top:52px}
+.paywall .kicker{color:#9FC4BB}
+.paywall h2{color:#fff;font-size:1.7rem;margin-bottom:10px;max-width:26ch}
+.paywall p{color:#C6D6D0;max-width:56ch;margin-bottom:24px}
+.paywall .price{font-family:var(--serif);font-size:1.5rem;color:#fff}
+.paywall .price small{font-size:.85rem;color:#9FC4BB;font-family:var(--sans)}
+.paywall .strike{color:#7FA39B;text-decoration:line-through;font-size:.9rem}
+.pay-row{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:8px}
+.btn-paper{background:var(--paper);color:var(--ink)}
+.btn-paper:hover{background:#fff}
 
-.hero-desc{font-size:1.0625rem;max-width:560px;color:var(--text-secondary);margin-bottom:36px;line-height:1.75}
+/* Waitlist modal */
+.modal-bg{position:fixed;inset:0;background:rgba(25,27,30,.4);display:none;align-items:center;justify-content:center;z-index:100;padding:24px}
+.modal-bg.open{display:flex}
+.modal{background:var(--paper-raised);border-radius:var(--r);padding:36px;max-width:440px;width:100%;border:1px solid var(--line)}
+.modal h3{font-family:var(--serif);font-size:1.35rem;margin-bottom:8px}
+.modal p{font-size:.92rem;margin-bottom:18px}
+.modal .close{float:right;background:none;border:none;font-size:1.1rem;color:var(--grey)}
 
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:60px}
-
-.hero-proof{display:flex;align-items:center;gap:8px;padding:12px 18px;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:100px;display:inline-flex}
-.hero-proof-avatars{display:flex}
-.hero-proof-avatar{width:28px;height:28px;border-radius:50%;border:2px solid var(--bg-card);margin-left:-8px;font-size:.7rem;display:flex;align-items:center;justify-content:center;font-weight:700}
-.hero-proof-avatar:first-child{margin-left:0}
-.hero-proof span{font-size:.8125rem;color:var(--text-secondary)}
-.hero-proof strong{color:var(--text-primary);font-weight:600}
-
-.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--border-subtle);padding-top:48px;margin-top:48px;max-width:560px}
-.hero-stat{padding-right:32px}
-.hero-stat:not(:last-child){border-right:1px solid var(--border-subtle);padding-right:32px;margin-right:32px}
-.hero-stat-n{font-family:var(--font-d);font-size:2rem;font-weight:800;color:var(--text-primary);display:block;line-height:1}
-.hero-stat-l{font-size:.8125rem;color:var(--text-muted);margin-top:4px}
-
-/* Hero right visual */
-.hero-visual{position:absolute;right:0;top:50%;transform:translateY(-50%);width:420px;pointer-events:none}
-@media(max-width:1100px){.hero-visual{display:none}}
-
-/* Floating score card */
-.float-card{background:var(--bg-card);border:1px solid var(--border-default);border-radius:var(--r-xl);padding:24px;box-shadow:0 24px 64px rgba(0,0,0,.6);animation:fadeUp .8s ease .4s both}
-.float-card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
-.score-ring{position:relative;width:80px;height:80px;flex-shrink:0}
-.score-ring svg{transform:rotate(-90deg)}
-.score-ring-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.score-ring-num{font-family:var(--font-d);font-size:1.375rem;font-weight:800;color:var(--text-primary);line-height:1}
-.score-ring-lbl{font-size:.625rem;color:var(--text-muted);letter-spacing:.04em}
-.mini-bar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:.8125rem}
-.mini-bar-row:last-child{margin-bottom:0}
-.mini-bar-label{color:var(--text-secondary);width:100px;flex-shrink:0}
-.mini-bar-track{flex:1;height:5px;background:var(--border-subtle);border-radius:100px;overflow:hidden}
-.mini-bar-fill{height:100%;border-radius:100px}
-.mini-bar-val{width:30px;text-align:right;color:var(--text-muted);font-family:var(--font-m);font-size:.75rem}
-
-/* Sections */
-.section{padding:96px 0}
-.section-sm{padding:64px 0}
-.section-header{text-align:center;max-width:620px;margin:0 auto 56px}
-.section-eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;display:block}
-.section-header h2{font-size:clamp(1.75rem,3.5vw,2.75rem);font-weight:800;letter-spacing:-.02em;margin-bottom:16px}
-
-/* Risk cards */
-.risk-card{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--r-xl);padding:32px;transition:all .3s}
-.risk-card:hover{border-color:var(--border-emphasis);transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,.4)}
-.risk-icon-wrap{width:48px;height:48px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;font-size:1.375rem;margin-bottom:20px}
-
-/* Trust strip */
-.trust-strip{padding:32px 0;border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle);overflow:hidden}
-.trust-logos{display:flex;gap:48px;align-items:center;animation:scrollX 30s linear infinite}
-@keyframes scrollX{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.trust-logo{font-family:var(--font-d);font-size:1.125rem;font-weight:700;color:var(--text-muted);letter-spacing:-.02em;white-space:nowrap;opacity:.4}
-
-/* Comparison */
-.comparison{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--r-xl);overflow:hidden}
-.comp-header{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--border-subtle)}
-.comp-header>div{padding:18px 24px}
-.comp-header>div:last-child{background:linear-gradient(135deg,var(--accent-dim),rgba(59,130,246,.05));border-left:1px solid rgba(20,184,166,.15)}
-.comp-row{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--border-subtle)}
-.comp-row:last-child{border-bottom:none}
-.comp-row>div{padding:13px 24px;font-size:.875rem;color:var(--text-secondary);display:flex;align-items:center;gap:8px}
-.comp-row>div:first-child{color:var(--text-secondary)}
-.comp-row>div:nth-child(2){border-left:1px solid var(--border-subtle);border-right:1px solid var(--border-subtle)}
-.comp-row>div:last-child{color:var(--accent-light);font-weight:500}
-.check-yes{color:var(--green-light)}
-.check-no{color:var(--text-muted)}
-.check-partial{color:var(--amber-light)}
-
-/* CTA block */
-.cta-block{background:linear-gradient(135deg,var(--bg-card) 0%,rgba(20,184,166,.04) 50%,rgba(59,130,246,.04) 100%);border:1px solid var(--border-subtle);border-radius:var(--r-xl);padding:64px;text-align:center;position:relative;overflow:hidden}
-.cta-block::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(20,184,166,.06) 0%,transparent 70%)}
-.cta-block h2{font-size:clamp(1.75rem,3vw,2.5rem);font-weight:800;letter-spacing:-.02em;margin-bottom:16px;position:relative}
-
-/* Cases */
-.case-card{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--r-xl);padding:28px;cursor:pointer;transition:all .25s}
-.case-card:hover{border-color:var(--border-emphasis);transform:translateY(-3px);box-shadow:0 16px 48px rgba(0,0,0,.4)}
-.case-industry{width:48px;height:48px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:16px}
-.case-score-bar{height:5px;background:var(--border-subtle);border-radius:100px;overflow:hidden;margin:14px 0 6px}
-.case-score-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--accent),var(--blue))}
-
-/* FAQ */
-.faq-item{border-bottom:1px solid var(--border-subtle);padding:20px 0;cursor:pointer}
-.faq-q{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.faq-q h4{font-size:1rem;font-weight:600;color:var(--text-primary)}
-.faq-toggle{width:28px;height:28px;border-radius:50%;background:var(--bg-elevated);border:1px solid var(--border-default);display:flex;align-items:center;justify-content:center;font-size:1rem;color:var(--text-secondary);flex-shrink:0;transition:all .2s}
-.faq-item.open .faq-toggle{background:var(--accent-dim);border-color:rgba(20,184,166,.2);color:var(--accent-light);transform:rotate(45deg)}
-.faq-a{overflow:hidden;max-height:0;transition:max-height .3s ease,padding .3s}
-.faq-item.open .faq-a{max-height:200px;padding-top:12px}
-
-/* Footer */
-.footer{background:var(--bg-surface);border-top:1px solid var(--border-subtle);padding:48px 0 32px}
-.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
-@media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.footer-grid{grid-template-columns:1fr}}
-.footer-brand p{color:var(--text-muted);font-size:.875rem;margin-top:12px;max-width:280px}
-.footer-col h5{font-size:.8125rem;font-weight:700;color:var(--text-primary);letter-spacing:.04em;margin-bottom:14px;text-transform:uppercase}
-.footer-col a{display:block;font-size:.875rem;color:var(--text-muted);margin-bottom:9px;transition:color .2s}
-.footer-col a:hover{color:var(--text-secondary)}
-.footer-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:24px;border-top:1px solid var(--border-subtle);font-size:.8125rem;color:var(--text-muted);flex-wrap:wrap;gap:12px}
-
-/* ═══════════════════════════════════════════════
-   SCREEN: FORM
-   ═══════════════════════════════════════════════ */
-#screen-form{background:var(--bg-base);padding:80px 0}
-
-.form-header{text-align:center;margin-bottom:48px}
-.form-header h2{font-size:clamp(1.75rem,3vw,2.5rem);font-weight:800;letter-spacing:-.02em;margin-bottom:12px}
-
-.step-nav{display:flex;align-items:center;gap:0;margin-bottom:40px;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--r-xl);padding:12px;gap:4px}
-.step-item{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;border-radius:var(--r-lg);font-size:.8125rem;font-weight:600;color:var(--text-muted);transition:all .2s;cursor:default}
-.step-item.active{background:var(--accent-dim);color:var(--accent-light);border:1px solid rgba(20,184,166,.15)}
-.step-item.done{color:var(--text-secondary)}
-.step-num{width:22px;height:22px;border-radius:50%;background:var(--bg-elevated);border:1px solid var(--border-default);display:flex;align-items:center;justify-content:center;font-size:.6875rem;font-weight:700;flex-shrink:0}
-.step-item.active .step-num{background:var(--accent);border-color:var(--accent);color:#000}
-.step-item.done .step-num{background:var(--green-dim);border-color:var(--green);color:var(--green)}
-
-.form-card{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--r-xl);padding:36px}
-
-/* ═══════════════════════════════════════════════
-   SCREEN: ANALYZING
-   ═══════════════════════════════════════════════ */
-#screen-analyzing{background:var(--bg-base);flex-direction:column;align-items:center;justify-content:center;min-height:100vh;text-align:center;padding:24px}
-
-.ana-orb{width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,rgba(20,184,166,.25) 0%,transparent 70%);border:1px solid rgba(20,184,166,.25);display:flex;align-items:center;justify-content:center;position:relative;margin-bottom:36px}
-.ana-orb::before{content:'';position:absolute;inset:-14px;border-radius:50%;border:1px solid rgba(20,184,166,.12);animation:pulse 2s ease-in-out infinite .2s}
-.ana-orb::after{content:'';position:absolute;inset:-28px;border-radius:50%;border:1px solid rgba(20,184,166,.06);animation:pulse 2s ease-in-out infinite .4s}
-.ana-icon{font-size:2rem;animation:spin 3s linear infinite}
-.ana-steps{display:flex;flex-direction:column;gap:10px;width:100%;max-width:400px;margin-top:40px}
-.ana-step{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:var(--r-md);background:var(--bg-card);border:1px solid var(--border-subtle);font-size:.875rem;text-align:left;transition:all .4s;color:var(--text-secondary)}
-.ana-step.done{border-color:rgba(16,185,129,.2);color:var(--text-secondary)}
-.ana-step.running{border-color:rgba(20,184,166,.25);background:var(--accent-dim);color:var(--accent-light)}
-.ana-step.pending{opacity:.35}
-.ana-step-ico{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0}
-.ana-step.pending .ana-step-ico{background:var(--bg-elevated);color:var(--text-muted)}
-.ana-step.running .ana-step-ico{background:var(--accent-dim);color:var(--accent);animation:spin 1s linear infinite}
-.ana-step.done .ana-step-ico{background:var(--green-dim);color:var(--green)}
-.dots span{animation:dotPulse 1.2s ease infinite;display:inline-block}
-.dots span:nth-child(2){animation-delay:.2s}
-.dots span:nth-child(3){animation-delay:.4s}
-
-/* ═══════════════════════════════════════════════
-   SCREEN: RESULTS
-   ═══════════════════════════════════════════════ */
-#screen-results{background:var(--bg-base);padding:80px 0}
-
-.res-top{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--r-xl);padding:32px;margin-bottom:24px}
-@media(max-width:700px){.res-top{grid-template-columns:1fr}}
-
-.res-score{position:relative;width:110px;height:110px;flex-shrink:0}
-.res-score svg{transform:rotate(-90deg)}
-.res-score-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.res-score-n{font-family:var(--font-d);font-size:1.875rem;font-weight:800;color:var(--text-primary);line-height:1}
-.res-score-l{font-size:.625rem;color:var(--text-muted);letter-spacing:.05em;text-transform:uppercase}
-
-.hl-card{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--r-lg);padding:18px;display:flex;gap:14px;transition:border-color .2s}
-.hl-card:hover{border-color:var(--border-default)}
-.hl-icon{width:36px;height:36px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
-
-.risk-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--border-subtle)}
-.risk-row:last-child{border-bottom:none}
-.risk-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
-
-.opp-row{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--border-subtle)}
-.opp-row:last-child{border-bottom:none}
-.opp-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:7px}
-
-.blur-gate{position:relative;overflow:hidden;border-radius:var(--r-lg);margin-top:24px}
-.blur-gate-content{filter:blur(7px);pointer-events:none;user-select:none}
-.blur-gate-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(7,9,15,0) 0%,rgba(7,9,15,.6) 40%,var(--bg-base) 70%);z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:32px 24px;text-align:center}
-
-.upgrade-cta{background:linear-gradient(135deg,var(--bg-card) 0%,rgba(20,184,166,.04) 60%,rgba(59,130,246,.03) 100%);border:1px solid rgba(20,184,166,.2);border-radius:var(--r-xl);padding:40px;text-align:center;position:relative;overflow:hidden}
-.upgrade-cta::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(20,184,166,.08) 0%,transparent 60%)}
-
-/* ═══════════════════════════════════════════════
-   SCREEN: CASES
-   ═══════════════════════════════════════════════ */
-#screen-cases{background:var(--bg-base);padding:80px 0}
-.cases-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-@media(max-width:900px){.cases-grid{grid-template-columns:1fr}}
-
-.case-detail{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--r-xl);padding:32px;margin-top:32px;display:none}
-.case-detail.open{display:block;animation:fadeUp .4s ease}
-.case-dim-bar{height:6px;background:var(--border-subtle);border-radius:100px;overflow:hidden}
-.case-dim-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--accent),var(--blue))}
-
-/* ═══════════════════════════════════════════════
-   SCREEN: LOGIN
-   ═══════════════════════════════════════════════ */
-#screen-login{background:var(--bg-base);align-items:center;justify-content:center;min-height:100vh;padding:24px;background-image:radial-gradient(circle at 20% 50%,rgba(20,184,166,.06) 0%,transparent 50%),radial-gradient(circle at 80% 20%,rgba(59,130,246,.05) 0%,transparent 40%)}
-
-.login-card{background:var(--bg-card);border:1px solid var(--border-default);border-radius:var(--r-xl);padding:40px;width:100%;max-width:440px;animation:fadeUp .5s ease}
-
-/* ═══════════════════════════════════════════════
-   SCREEN: DASHBOARD
-   ═══════════════════════════════════════════════ */
-#screen-dashboard{padding-top:60px;background:var(--bg-base)}
-.dash-layout{display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - 60px)}
-@media(max-width:1024px){.dash-layout{grid-template-columns:1fr}}
-.sidebar{background:var(--bg-surface);border-right:1px solid var(--border-subtle);padding:20px 12px;position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto}
-@media(max-width:1024px){.sidebar{display:none}}
-.sb-section{margin-bottom:28px}
-.sb-label{font-size:.6875rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);padding:0 10px;margin-bottom:5px}
-.sb-item{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:var(--r-md);font-size:.875rem;color:var(--text-secondary);cursor:pointer;transition:all .15s;border:1px solid transparent;margin-bottom:1px}
-.sb-item:hover{background:var(--bg-hover);color:var(--text-primary)}
-.sb-item.active{background:var(--accent-dim);color:var(--accent-light);border-color:rgba(20,184,166,.15)}
-.sb-item svg,.sb-item .sb-ico{font-size:1rem;flex-shrink:0;width:16px;text-align:center}
-.sb-badge{margin-left:auto;background:var(--accent);color:#000;border-radius:100px;font-size:.6875rem;font-weight:700;padding:1px 7px}
-.main{padding:28px;overflow-y:auto;background:var(--bg-base)}
-
-/* Dashboard metrics */
-.metric-card{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--r-lg);padding:20px 22px}
-.metric-n{font-family:var(--font-d);font-size:1.875rem;font-weight:800;color:var(--text-primary);line-height:1}
-.metric-delta{display:inline-flex;align-items:center;gap:4px;font-size:.75rem;font-weight:600;padding:2px 7px;border-radius:100px;margin-top:6px}
-.delta-up{color:var(--green-light);background:var(--green-dim)}
-.delta-down{color:var(--red-light);background:var(--red-dim)}
-.delta-neutral{color:var(--text-muted);background:rgba(75,92,122,.15)}
-
-/* Radar chart placeholder */
-.radar-placeholder{width:100%;aspect-ratio:1;background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:var(--r-lg);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-
-/* Report list */
-.report-row{display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--border-subtle);cursor:pointer;transition:background .15s;border-radius:var(--r-md)}
-.report-row:hover{background:var(--bg-hover);margin:0 -12px;padding:14px 12px}
-.report-row:last-child{border-bottom:none}
-.report-ico{width:36px;height:36px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
-
-/* Roadmap */
-.roadmap-row{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--border-subtle)}
-.roadmap-row:last-child{border-bottom:none}
-.roadmap-timeline{display:flex;flex-direction:column;align-items:center;width:1px;background:var(--border-subtle);margin:4px 0;position:relative}
-.roadmap-dot-outer{width:14px;height:14px;border-radius:50%;border:2px solid;position:absolute;top:0;left:50%;transform:translateX(-50%);background:var(--bg-base)}
-.roadmap-now .roadmap-dot-outer{border-color:var(--accent);background:var(--accent)}
-.roadmap-soon .roadmap-dot-outer{border-color:var(--blue)}
-.roadmap-later .roadmap-dot-outer{border-color:var(--border-emphasis)}
-
-/* ═══════════════════════════════════════════════
-   SCREEN: REPORT
-   ═══════════════════════════════════════════════ */
-#screen-report{background:var(--bg-base);padding-top:60px}
-.report-wrap{max-width:1100px;margin:0 auto;padding:32px 24px;display:grid;grid-template-columns:1fr 280px;gap:32px}
-@media(max-width:960px){.report-wrap{grid-template-columns:1fr}}
-.report-body{}
-.report-aside{position:sticky;top:80px;height:fit-content}
-.report-sec{margin-bottom:44px}
-.report-sec-title{font-size:.6875rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:18px;display:flex;align-items:center;gap:10px}
-.report-sec-title::after{content:'';flex:1;height:1px;background:var(--border-subtle)}
-.dim-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--border-subtle)}
-.dim-row:last-child{border-bottom:none}
-.dim-bar-track{flex:1;height:6px;background:var(--border-subtle);border-radius:100px;overflow:hidden}
-.dim-bar-fill{height:100%;border-radius:100px}
-.finding-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--border-subtle)}
-.finding-item:last-child{border-bottom:none}
-.finding-num{width:24px;height:24px;border-radius:50%;background:var(--accent-dim);color:var(--accent-light);font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
-
-/* ═══════════════════════════════════════════════
-   SCREEN: ADMIN
-   ═══════════════════════════════════════════════ */
-#screen-admin{background:var(--bg-base);padding-top:60px}
-.admin-layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 60px)}
-@media(max-width:960px){.admin-layout{grid-template-columns:1fr}}
-.admin-sidebar{background:var(--bg-surface);border-right:1px solid var(--border-subtle);padding:16px 10px}
-.admin-main{padding:28px;background:var(--bg-base)}
-.data-table{width:100%;border-collapse:collapse}
-.data-table th{text-align:left;padding:10px 14px;font-size:.6875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);border-bottom:1px solid var(--border-subtle)}
-.data-table td{padding:13px 14px;font-size:.875rem;border-bottom:1px solid var(--border-subtle);color:var(--text-secondary);vertical-align:middle}
-.data-table tr:hover td{background:var(--bg-hover)}
-.data-table td:first-child{color:var(--text-primary);font-weight:500}
-.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
-@media(max-width:900px){.stat-row{grid-template-columns:repeat(2,1fr)}}
-.admin-stat{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--r-lg);padding:18px 20px}
-.admin-stat-n{font-family:var(--font-d);font-size:1.75rem;font-weight:800;color:var(--text-primary);line-height:1;margin-bottom:4px}
-.admin-stat-l{font-size:.8125rem;color:var(--text-muted)}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:44px}
+  .shift-grid{grid-template-columns:1fr}
+  .shift + .shift{border-left:none;border-top:1px solid var(--line)}
+  .deliver{grid-template-columns:1fr}
+  .d-item:nth-last-child(-n+2){border-bottom:1px solid var(--line)}
+  .d-item:last-child{border-bottom:none}
+  .tiers,.cases{grid-template-columns:1fr}
+  .res-grid{grid-template-columns:1fr}
+  .score-card{position:static}
+  .nav-links a{display:none}
+  .url-form,.gate-form{flex-direction:column}
+  .hero{padding:56px 0 56px}
+  section{padding:56px 0}
+  .paywall{padding:30px 24px}
+  .ana-sheet{padding:32px 24px}
+}
 </style>
 </head>
 <body>
 
-<!-- ═══════════════ NAVIGATION ═══════════════ -->
 <nav class="nav">
-  <div class="nav-inner">
-    <div class="nav-logo" onclick="showScreen('landing')">
-      <div class="nav-logo-mark">AI</div>
-      <div class="nav-logo-name">Opportunity<span>Engine</span></div>
-    </div>
-    <div class="nav-links hide-m">
-      <a href="#" onclick="showScreen('cases');return false">Cases</a>
-      <a href="#" onclick="scrollToSection('why-now');return false">Hvorfor nu</a>
-      <a href="#" onclick="scrollToSection('hvad-faar-du');return false">Hvad du får</a>
-      <a href="#" onclick="scrollToSection('faq');return false">FAQ</a>
-    </div>
-    <div class="nav-actions">
-      <button class="btn btn-ghost btn-sm hide-m" onclick="showScreen('admin')">Admin</button>
-      <button class="btn btn-ghost btn-sm" onclick="showScreen('login')">Log ind</button>
-      <button class="btn btn-primary btn-sm" onclick="showScreen('form')">Start analyse →</button>
+  <div class="nav-in">
+    <button class="logo" onclick="goHome()">AI Opportunity <em>Engine</em></button>
+    <div class="nav-links">
+      <a href="#saadan">Sådan virker det</a>
+      <a href="#priser">Priser</a>
+      <a href="#cases">Cases</a>
+      <a href="#faq">Spørgsmål</a>
+      <button class="btn btn-ink btn-sm" onclick="focusUrl()">Start analyse</button>
     </div>
   </div>
 </nav>
 
-<!-- ═══════════════════════════════════════════════
-     SCREEN: LANDING
-     ═══════════════════════════════════════════════ -->
-<div id="screen-landing" class="screen active">
+<!-- ══════════ LANDING ══════════ -->
+<div class="screen active" id="screen-landing">
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-bg">
-      <div class="hero-bg-grid"></div>
-      <div class="hero-orb-1"></div>
-      <div class="hero-orb-2"></div>
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Din virksomhed har en AI-blind vinkel.<br><em>Se den, før jeres konkurrent gør.</em></h1>
+      <p class="hero-lead">Indsæt jeres web-adresse og få et klart estimat af virksomhedens AI-position på 60 sekunder. Ingen formular, ingen ventetid, intet kreditkort.</p>
+      <form class="url-form" onsubmit="startFromUrl(event)">
+        <input class="url-input" id="hero-url" type="text" inputmode="url" placeholder="jeresvirksomhed.dk" aria-label="Jeres web-adresse" required>
+        <button class="btn btn-petrol btn-lg" type="submit">Se jeres position</button>
+      </form>
+      <p class="hero-note"><b>Gratis estimat med det samme.</b> Fuld rapport og strategiforløb, når I er klar til at handle.</p>
     </div>
-    <div class="container">
-      <div class="hero-content">
-        <div class="hero-tag fade-in">
-          <div class="hero-tag-dot"></div>
-          <span>AI Readiness Platform · Demo v1.4</span>
-        </div>
-        <h1 class="fade-up-1">
-          Din virksomhed har<br>en <em>AI-blind vinkel</em>.<br>Vi finder den.
-        </h1>
-        <p class="hero-desc fade-up-2">
-          AI Opportunity Engine analyserer din virksomheds digitale spor, processtruktur og markedsposition 
-          og leverer en præcis rapport om, hvad du risikerer at miste — og hvad du kan vinde.
-        </p>
-        <div class="hero-actions fade-up-3">
-          <button class="btn btn-primary btn-lg" onclick="showScreen('form')">
-            Start gratis analyse <span style="opacity:.7">→</span>
-          </button>
-          <button class="btn btn-secondary btn-lg" onclick="showScreen('cases')">
-            Se eksempler
-          </button>
-        </div>
-        <div class="hero-proof fade-up-4">
-          <div class="hero-proof-avatars">
-            <div class="hero-proof-avatar" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)">MK</div>
-            <div class="hero-proof-avatar" style="background:linear-gradient(135deg,#14b8a6,#0ea5e9)">SH</div>
-            <div class="hero-proof-avatar" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">TB</div>
-            <div class="hero-proof-avatar" style="background:linear-gradient(135deg,#10b981,#3b82f6)">LR</div>
-          </div>
-          <span style="margin-left:4px">Brugt af <strong>340+ danske virksomheder</strong> det seneste år</span>
-        </div>
-        <div class="hero-stats fade-up-4">
-          <div class="hero-stat">
-            <span class="hero-stat-n">340+</span>
-            <span class="hero-stat-l">Analyser leveret</span>
-          </div>
-          <div class="hero-stat">
-            <span class="hero-stat-n">94%</span>
-            <span class="hero-stat-l">Anbefaler til andre</span>
-          </div>
-          <div class="hero-stat">
-            <span class="hero-stat-n">4.8/5</span>
-            <span class="hero-stat-l">Gennemsnitlig rating</span>
-          </div>
-        </div>
+    <div class="mini-report" aria-hidden="true">
+      <div class="mini-kicker">Fortroligt rapportudkast</div>
+      <div class="mini-title">AI-position — Deres virksomhed</div>
+      <div class="mini-score-row">
+        <span class="mini-score">64</span>
+        <span class="mini-score-cap">AI Readiness / 100<br>Estimat, kalibreret mod branchen</span>
       </div>
+      <div class="mini-line"><span>Kritisk risiko: Videnstab i nøglepersoner</span><span>Åben</span></div>
+      <div class="mini-line"><span>Mulighed: Tilbudsproces, 340 t/år</span><span>Åben</span></div>
+      <div class="mini-line mini-locked"><span>Fuldt risikokatalog (14 fund)</span><span class="seal">Forseglet</span></div>
+      <div class="mini-line mini-locked"><span>12-måneders roadmap</span><span class="seal">Forseglet</span></div>
+      <div class="mini-line mini-locked"><span>Konkurrentbillede</span><span class="seal">Forseglet</span></div>
     </div>
+  </div>
+</header>
 
-    <!-- Hero visual -->
-    <div class="hero-visual">
-      <div class="float-card">
-        <div class="float-card-header">
-          <div>
-            <div class="text-xs text-muted mb-4" style="text-transform:uppercase;letter-spacing:.08em">AI Readiness Score</div>
-            <div style="font-family:var(--font-d);font-size:1.125rem;font-weight:700">Nexus Consulting A/S</div>
-            <div class="text-sm text-muted mt-4">Analyseret 14. marts 2026</div>
-          </div>
-          <div class="score-ring">
-            <svg width="80" height="80" viewBox="0 0 80 80">
-              <circle cx="40" cy="40" r="32" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="8"/>
-              <circle cx="40" cy="40" r="32" fill="none" stroke="url(#scoreGrad)" stroke-width="8" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="52"/>
-              <defs>
-                <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#14B8A6"/>
-                  <stop offset="100%" stop-color="#3B82F6"/>
-                </linearGradient>
-              </defs>
-            </svg>
-            <div class="score-ring-text">
-              <div class="score-ring-num">74</div>
-              <div class="score-ring-lbl">/ 100</div>
-            </div>
-          </div>
-        </div>
-        <div class="mini-bar-row"><div class="mini-bar-label text-sm text-secondary">Procesmodenhed</div><div class="mini-bar-track"><div class="mini-bar-fill" style="width:78%;background:linear-gradient(90deg,#14b8a6,#3b82f6)"></div></div><div class="mini-bar-val">78</div></div>
-        <div class="mini-bar-row"><div class="mini-bar-label text-sm text-secondary">Data-infrastruktur</div><div class="mini-bar-track"><div class="mini-bar-fill" style="width:62%;background:linear-gradient(90deg,#14b8a6,#3b82f6)"></div></div><div class="mini-bar-val">62</div></div>
-        <div class="mini-bar-row"><div class="mini-bar-label text-sm text-secondary">AI-adoption</div><div class="mini-bar-track"><div class="mini-bar-fill" style="width:45%;background:linear-gradient(90deg,#f59e0b,#ef4444)"></div></div><div class="mini-bar-val">45</div></div>
-        <div class="mini-bar-row"><div class="mini-bar-label text-sm text-secondary">Risikoprofil</div><div class="mini-bar-track"><div class="mini-bar-fill" style="width:81%;background:linear-gradient(90deg,#14b8a6,#3b82f6)"></div></div><div class="mini-bar-val">81</div></div>
-        <hr class="divider" style="margin:16px 0">
-        <div class="flex items-center gap-8">
-          <span class="badge badge-amber">⚠ 3 risici identificeret</span>
-          <span class="badge badge-green">✓ 5 muligheder</span>
-        </div>
+<section id="saadan">
+  <div class="wrap">
+    <p class="kicker">Hvorfor nu</p>
+    <h2 class="sec-h">Tre skift siden foråret har ændret regnestykket</h2>
+    <p class="sec-lead">AI-position er ikke længere et teknologispørgsmål til IT-afdelingen. Det er et ledelsesspørgsmål med en deadline, I ikke selv har sat.</p>
+    <div class="shift-grid">
+      <div class="shift">
+        <h3>Agenter arbejder nu selv</h3>
+        <p>AI er gået fra at svare på spørgsmål til at udføre hele arbejdsgange — research, sagsbehandling, rapportering — uden en hånd på tastaturet. Virksomheder, der har struktureret deres processer, kan sætte strøm til dem. Resten kan ikke.</p>
+        <p class="since">Skiftet skete i løbet af måneder, ikke år.</p>
       </div>
-    </div>
-  </section>
-
-  <!-- TRUST STRIP -->
-  <div class="trust-strip">
-    <div style="overflow:hidden">
-      <div class="trust-logos" style="display:flex;gap:56px">
-        <!-- Duplicate for loop effect -->
-        <span class="trust-logo">Deloitte</span><span class="trust-logo">McKinsey</span><span class="trust-logo">PwC</span><span class="trust-logo">EY</span><span class="trust-logo">Capgemini</span><span class="trust-logo">Accenture</span><span class="trust-logo">BCG</span><span class="trust-logo">KPMG</span>
-        <span class="trust-logo">Deloitte</span><span class="trust-logo">McKinsey</span><span class="trust-logo">PwC</span><span class="trust-logo">EY</span><span class="trust-logo">Capgemini</span><span class="trust-logo">Accenture</span><span class="trust-logo">BCG</span><span class="trust-logo">KPMG</span>
+      <div class="shift">
+        <h3>Prisen faldt gennem gulvet</h3>
+        <p>Det, der kostede et konsulentprojekt for et år siden, koster i dag et abonnement. Jeres mindste konkurrent har adgang til de samme modeller som jeres største. Fordelen ligger ikke i adgangen — den ligger i, hvem der er klar til at bruge den.</p>
+        <p class="since">Adgang er udlignet. Parathed er ikke.</p>
+      </div>
+      <div class="shift">
+        <h3>Kløften er blevet synlig</h3>
+        <p>De første regnskaber, hvor AI-modne virksomheder trækker fra på marginer og hastighed, er offentliggjort. Forspringet forrenter sig: hver måned, der går, bliver dyrere at indhente end den forrige.</p>
+        <p class="since">Ventetid har fået en pris.</p>
       </div>
     </div>
   </div>
+</section>
 
-  <!-- WHY NOW -->
-  <section class="section" id="why-now">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-eyebrow">Situationen</span>
-        <h2>Markedet bevæger sig. <br>Er din virksomhed klar?</h2>
-        <p>73% af danske virksomhedsledere undervurderer, hvor hurtigt AI-aktiverede konkurrenter kan tage markedsandele. Det er ikke en fremtidig risiko. Det sker nu.</p>
+<section>
+  <div class="wrap">
+    <p class="kicker">Hvad analysen giver jer</p>
+    <h2 class="sec-h">Ét klart billede — ikke endnu en rapport til skuffen</h2>
+    <div class="deliver">
+      <div class="d-item"><span class="d-mark">a.</span><div><h3>AI Readiness Score</h3><p>Én samlet score, kalibreret mod jeres branche og størrelse, med subscore på fem dimensioner: data, processer, kompetencer, ledelse og teknologi.</p></div></div>
+      <div class="d-item"><span class="d-mark">b.</span><div><h3>Risikokatalog</h3><p>Hvor er I sårbare — videnstab, datagæld, afhængigheder, compliance. Prioriteret efter sandsynlighed og konsekvens, ikke efter hvad der er moderne at tale om.</p></div></div>
+      <div class="d-item"><span class="d-mark">c.</span><div><h3>Konkrete muligheder med tal på</h3><p>Specifikke use cases for jeres type virksomhed med estimeret årlig værdi — så bestyrelsen kan prioritere på et grundlag, ikke en fornemmelse.</p></div></div>
+      <div class="d-item"><span class="d-mark">d.</span><div><h3>12-måneders roadmap</h3><p>Rækkefølgen betyder mere end ambitionen. Hvad først, hvad kan vente, og hvad I aktivt skal lade være med at gøre.</p></div></div>
+      <div class="d-item"><span class="d-mark">e.</span><div><h3>Konkurrentbillede</h3><p>Jeres position holdt op mod virksomheder, der ligner jer — og mulighed for at holde jer op mod en navngiven konkurrent.</p></div></div>
+      <div class="d-item"><span class="d-mark">f.</span><div><h3>Bestyrelses-side</h3><p>Én side, klar til næste bestyrelsesmøde. Fordi den reelle opgave sjældent er at forstå AI — det er at kunne stå på mål for en beslutning om den.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="priser">
+  <div class="wrap">
+    <p class="kicker">Priser</p>
+    <h2 class="sec-h">Start gratis. Opgradér når tallene taler.</h2>
+    <div class="tiers">
+      <div class="tier">
+        <div class="tier-name">Estimat</div>
+        <div class="tier-for">Til jer, der vil se, hvad der er på spil</div>
+        <div class="tier-price">Gratis</div>
+        <div class="tier-anchor" style="visibility:hidden">–</div>
+        <ul>
+          <li><b>AI Readiness Score</b> med to åbne dimensioner</li>
+          <li>To kritiske risici, åbnet</li>
+          <li>Én mulighed med værdiestimat</li>
+          <li>Rapportudkast med forseglede sektioner</li>
+          <li class="na">Fuldt risikokatalog</li>
+          <li class="na">Roadmap og konkurrentbillede</li>
+        </ul>
+        <button class="btn btn-ghost" onclick="focusUrl()">Start med jeres URL</button>
       </div>
-      <div class="g3">
-        <div class="risk-card">
-          <div class="risk-icon-wrap" style="background:var(--red-dim)">⚡</div>
-          <h3 style="font-size:1.125rem;font-weight:700;margin-bottom:8px">Hastighed-asymmetrien</h3>
-          <p class="text-sm">AI-modne konkurrenter kan lancere, teste og skalere produkter 4–7× hurtigere end traditionelle virksomheder. Vinduet for at komme tæt på lukker.</p>
-        </div>
-        <div class="risk-card">
-          <div class="risk-icon-wrap" style="background:var(--amber-dim)">📊</div>
-          <h3 style="font-size:1.125rem;font-weight:700;margin-bottom:8px">Den skjulte datagjæld</h3>
-          <p class="text-sm">Virksomheder med ustruktureret eller siloet data betaler op til 3× mere for AI-implementering — og opnår markant ringere resultater end dem med rene datapipelines.</p>
-        </div>
-        <div class="risk-card">
-          <div class="risk-icon-wrap" style="background:var(--purple-dim)">🔮</div>
-          <h3 style="font-size:1.125rem;font-weight:700;margin-bottom:8px">Kompetence-kløften</h3>
-          <p class="text-sm">Den globale kamp om AI-talent er accelereret. Virksomheder uden klar AI-strategi har svært ved at tiltrække og fastholde de profiler, der driver transformationen.</p>
-        </div>
+      <div class="tier featured">
+        <div class="tier-name">Premium-rapport</div>
+        <div class="tier-for">Til ledelser, der skal træffe en beslutning</div>
+        <div class="tier-price">4.995 kr. <small>ekskl. moms</small></div>
+        <div class="tier-anchor">Normalpris 7.995 kr. — introduktionspris</div>
+        <ul>
+          <li><b>Alt i Estimat</b>, fuldt åbnet</li>
+          <li>Subscore på alle fem dimensioner</li>
+          <li>Fuldt risikokatalog, 12–18 fund</li>
+          <li>8–12 use cases med business case</li>
+          <li>Prioriteret 12-måneders roadmap</li>
+          <li>Konkurrentbillede + bestyrelses-side</li>
+          <li><b>60 min. gennemgang</b> med senior rådgiver</li>
+        </ul>
+        <button class="btn btn-petrol" onclick="openWaitlist('premium')">Reservér introduktionspris</button>
+      </div>
+      <div class="tier">
+        <div class="tier-name">Strategiforløb</div>
+        <div class="tier-for">Til ledelser, der vil eksekvere</div>
+        <div class="tier-price">Efter aftale</div>
+        <div class="tier-anchor" style="visibility:hidden">–</div>
+        <ul>
+          <li><b>Premium-rapporten</b> som fundament</li>
+          <li>Workshop med direktion eller bestyrelse</li>
+          <li>Kvartalsvis re-scan — position er et bevægeligt mål</li>
+          <li>Sparring på de svære prioriteringer</li>
+          <li>Karakter, disciplin og klarhed i eksekveringen</li>
+        </ul>
+        <button class="btn btn-ghost" onclick="openWaitlist('forloeb')">Tag en indledende samtale</button>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- WHAT YOU GET -->
-  <section class="section" id="hvad-faar-du" style="background:var(--bg-surface);border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle)">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-eyebrow">Hvad du får</span>
-        <h2>Ét klart billede af<br>din AI-situation</h2>
-        <p>AI Opportunity Engine analyserer otte dimensioner og leverer et handlingsklart resultat — ikke vage anbefalinger, men præcise indsatser med business case.</p>
+<section id="cases">
+  <div class="wrap">
+    <p class="kicker">Fra rapporterne</p>
+    <h2 class="sec-h">Hvad analysen viser for virksomheder som jeres</h2>
+    <p class="sec-lead">Anonymiserede uddrag. Navnene er ændret — tallene og fundene er ikke.</p>
+    <div class="cases">
+      <div class="case">
+        <div class="case-ind">Rådgivning — 45 ansatte</div>
+        <h3>Nexus Management Consulting</h3>
+        <div class="case-score"><b>74</b><span>AI Readiness / 100</span></div>
+        <p>Stærk processtruktur, men kritisk blind vinkel: firmaets samlede viden lå i ti partneres hoveder og indbakker. Ingen af delene skalerer, og tre af dem går på pension inden 2029.</p>
+        <p class="quote">Største fund: 1.100 timers årlig genopfindelse af analyser, der allerede var lavet.</p>
       </div>
-      <div class="g2" style="gap:28px;margin-bottom:40px">
-        <div style="display:flex;flex-direction:column;gap:16px">
-          <div class="card flex gap-16">
-            <div style="width:40px;height:40px;background:var(--accent-dim);border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;font-size:1.25rem;flex-shrink:0">🔍</div>
-            <div>
-              <h4 style="font-size:.9375rem;font-weight:700;margin-bottom:4px">Digital modenhedsscoring</h4>
-              <p class="text-sm">Otte dimensioner scoret og benchmarket mod 340+ sammenlignelige virksomheder i dit segment.</p>
-            </div>
-          </div>
-          <div class="card flex gap-16">
-            <div style="width:40px;height:40px;background:var(--red-dim);border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;font-size:1.25rem;flex-shrink:0">⚠️</div>
-            <div>
-              <h4 style="font-size:.9375rem;font-weight:700;margin-bottom:4px">Risikoprofil</h4>
-              <p class="text-sm">Identificerede strukturelle og strategiske risici, rangeret efter sandsynlighed og potentiel impact.</p>
-            </div>
-          </div>
-          <div class="card flex gap-16">
-            <div style="width:40px;height:40px;background:var(--green-dim);border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;font-size:1.25rem;flex-shrink:0">💡</div>
-            <div>
-              <h4 style="font-size:.9375rem;font-weight:700;margin-bottom:4px">AI-muligheder</h4>
-              <p class="text-sm">De specifikke AI-use cases, der har størst potentiale for din forretningsmodel, baseret på industri og modnhed.</p>
-            </div>
-          </div>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:16px">
-          <div class="card flex gap-16">
-            <div style="width:40px;height:40px;background:var(--blue-dim);border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;font-size:1.25rem;flex-shrink:0">🗺️</div>
-            <div>
-              <h4 style="font-size:.9375rem;font-weight:700;margin-bottom:4px">Handlingsplan</h4>
-              <p class="text-sm">Prioriteret roadmap med Quick wins (0-3 mdr), mellemfristede indsatser og strategiske initiativer.</p>
-            </div>
-          </div>
-          <div class="card flex gap-16">
-            <div style="width:40px;height:40px;background:var(--amber-dim);border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;font-size:1.25rem;flex-shrink:0">📈</div>
-            <div>
-              <h4 style="font-size:.9375rem;font-weight:700;margin-bottom:4px">Business case estimat</h4>
-              <p class="text-sm">Konservative og optimistiske estimater på hvad AI-investeringen kan generere i besparelser og vækst.</p>
-            </div>
-          </div>
-          <div class="card flex gap-16">
-            <div style="width:40px;height:40px;background:var(--purple-dim);border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;font-size:1.25rem;flex-shrink:0">🎯</div>
-            <div>
-              <h4 style="font-size:.9375rem;font-weight:700;margin-bottom:4px">Konkurrentpositionering</h4>
-              <p class="text-sm">Hvordan din AI-modenhed placerer dig i forhold til industri-gennemsnittet og de mest fremskredne aktører.</p>
-            </div>
-          </div>
-        </div>
+      <div class="case">
+        <div class="case-ind">Produktion — 180 ansatte</div>
+        <h3>Meridian Precision A/S</h3>
+        <div class="case-score"><b>51</b><span>AI Readiness / 100</span></div>
+        <p>Tyve års produktionsdata i systemer, der ikke taler sammen. Datagælden blokerede hvert eneste AI-initiativ, ledelsen havde forsøgt. Roadmappens første seks måneder handlede ikke om AI — men om at gøre AI mulig.</p>
+        <p class="quote">Største fund: kvalitetsafvigelser kunne forudsiges 11 dage tidligere med data, de allerede ejede.</p>
+      </div>
+      <div class="case">
+        <div class="case-ind">Handel — 60 ansatte</div>
+        <h3>Vantage Nordic ApS</h3>
+        <div class="case-score"><b>58</b><span>AI Readiness / 100</span></div>
+        <p>Direktionen troede, udfordringen var teknologi. Analysen viste, at den var ledelse: tre parallelle AI-forsøg i organisationen, ingen ejer, intet mandat, ingen fælles retning.</p>
+        <p class="quote">Største fund: 68 % af kundehenvendelser fulgte ti mønstre, der kunne besvares automatisk — med bedre svartid, ikke dårligere.</p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- COMPARISON TABLE -->
-  <section class="section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-eyebrow">Light vs Premium</span>
-        <h2>Gratis analyse vs<br>Premium rapport</h2>
-        <p>Start med gratis light-analyse. Se hvad der er på spil. Opgrader til den fulde rapport når du er klar til at handle.</p>
-      </div>
-      <div class="comparison container-sm">
-        <div class="comp-header">
-          <div><span class="text-xs text-muted" style="text-transform:uppercase;letter-spacing:.08em;font-weight:700">Indhold</span></div>
-          <div>
-            <span class="badge badge-muted">Light — Gratis</span>
-          </div>
-          <div>
-            <span class="badge badge-accent">⭐ Premium — 4.995 kr.</span>
-          </div>
-        </div>
-        <div class="comp-row"><div>AI Readiness Score (overordnet)</div><div><span class="check-yes">✓</span></div><div>✓ Inkl. subscore pr. dimension</div></div>
-        <div class="comp-row"><div>Top 3 AI-risici</div><div><span class="check-yes">✓</span></div><div>✓ Fuldt risikokatalog (12–18 risici)</div></div>
-        <div class="comp-row"><div>AI-muligheder</div><div><span class="check-partial">2–3 generelle</span></div><div>✓ 8–12 specifikke use cases m. business case</div></div>
-        <div class="comp-row"><div>Dataanalyse</div><div><span class="check-no">—</span></div><div>✓ Indeholder real data-analyse</div></div>
-        <div class="comp-row"><div>Handlingsplan</div><div><span class="check-no">—</span></div><div>✓ Prioriteret 12-måneders roadmap</div></div>
-        <div class="comp-row"><div>Konkurrentbenchmark</div><div><span class="check-no">—</span></div><div>✓ vs. 340+ industrifæller</div></div>
-        <div class="comp-row"><div>PDF-rapport</div><div><span class="check-no">—</span></div><div>✓ Professionel 40+ siders rapport</div></div>
-        <div class="comp-row"><div>Strategimøde</div><div><span class="check-no">—</span></div><div>✓ 60 min. med senior analyst</div></div>
-      </div>
-      <div class="text-center mt-32">
-        <button class="btn btn-primary btn-lg" onclick="showScreen('form')">Start gratis analyse →</button>
-        <div class="text-sm text-muted mt-12">Ingen kreditkort · 5 minutters udfyldning · Resultat inden for 24 timer</div>
-      </div>
+<section id="faq">
+  <div class="wrap-narrow">
+    <p class="kicker">Spørgsmål</p>
+    <h2 class="sec-h">Det, ledere spørger os om</h2>
+    <div class="faq">
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this.parentElement)">Hvad bygger det gratis estimat på?<span class="tog">+</span></button><div class="faq-a"><p>Jeres branche, størrelse og primære udfordring, kalibreret mod mønstre fra analyser af sammenlignelige virksomheder. Det er et estimat — præcist nok til at vise, hvad der er på spil, men det er Premium-rapporten, der går i dybden med netop jeres virksomhed.</p></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this.parentElement)">Hvad er forskellen på estimatet og Premium-rapporten?<span class="tog">+</span></button><div class="faq-a"><p>Estimatet viser positionen. Premium-rapporten viser vejen: fuldt risikokatalog, use cases med business case, prioriteret roadmap, konkurrentbillede og en gennemgang med en senior rådgiver, hvor I kan stille de spørgsmål, en rapport ikke kan svare på.</p></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this.parentElement)">Hvem er det bygget til?<span class="tog">+</span></button><div class="faq-a"><p>Direktioner, ejerledere og bestyrelser i danske virksomheder med 10–500 ansatte. Ikke til IT-afdelingen — til dem, der skal stå på mål for beslutningen.</p></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this.parentElement)">Hvad sker der med vores oplysninger?<span class="tog">+</span></button><div class="faq-a"><p>De bruges alene til at generere jeres analyse og bliver ikke delt med tredjepart. I kan til enhver tid bede om at få dem slettet.</p></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this.parentElement)">Hvorfor skal vi handle nu og ikke om et halvt år?<span class="tog">+</span></button><div class="faq-a"><p>Fordi forspring forrenter sig. De virksomheder, der strukturerede sig tidligt, høster nu gevinster, der finansierer deres næste skridt. Et halvt år er i dag den afstand, der før tog tre.</p></div></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- DEMO CASES TEASER -->
-  <section class="section" style="background:var(--bg-surface);border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle)">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-eyebrow">Cases</span>
-        <h2>Se hvad analysen viser<br>for virksomheder som din</h2>
-        <p>Anonymiserede rapportuddrag fra virksomheder på tværs af industrier og størrelser.</p>
-      </div>
-      <div class="cases-grid">
-        <div class="case-card" onclick="showScreen('cases')">
-          <div class="case-industry" style="background:var(--blue-dim)">🏢</div>
-          <div class="badge badge-blue mb-12">B2B Services</div>
-          <h3 style="font-size:1rem;font-weight:700;margin-bottom:6px">Nexus Management Consulting</h3>
-          <p class="text-sm text-secondary mb-12">45 ansatte · Rådgivning</p>
-          <div style="font-size:.8125rem;color:var(--text-muted);margin-bottom:6px">AI Readiness Score</div>
-          <div class="case-score-bar"><div class="case-score-fill" style="width:74%"></div></div>
-          <div style="font-family:var(--font-d);font-size:1.375rem;font-weight:800;margin-bottom:12px">74 <span class="text-muted text-sm font-d">/100</span></div>
-          <p class="text-sm">Stærk processtruktur men kritisk AI-blind vinkel i kunderelationsarbejde og videnshåndtering.</p>
-        </div>
-        <div class="case-card" onclick="showScreen('cases')">
-          <div class="case-industry" style="background:var(--amber-dim)">🏭</div>
-          <div class="badge badge-amber mb-12">Produktion</div>
-          <h3 style="font-size:1rem;font-weight:700;margin-bottom:6px">Meridian Precision A/S</h3>
-          <p class="text-sm text-secondary mb-12">180 ansatte · Industri</p>
-          <div style="font-size:.8125rem;color:var(--text-muted);margin-bottom:6px">AI Readiness Score</div>
-          <div class="case-score-bar"><div class="case-score-fill" style="width:52%"></div></div>
-          <div style="font-family:var(--font-d);font-size:1.375rem;font-weight:800;margin-bottom:12px">52 <span class="text-muted text-sm font-d">/100</span></div>
-          <p class="text-sm">Høj risiko for produktivitetstab fra konkurrenter med AI-optimerede produktionslinjer inden for 18 måneder.</p>
-        </div>
-        <div class="case-card" onclick="showScreen('cases')">
-          <div class="case-industry" style="background:var(--green-dim)">🛍️</div>
-          <div class="badge badge-green mb-12">E-commerce</div>
-          <h3 style="font-size:1rem;font-weight:700;margin-bottom:6px">Vantage Nordic ApS</h3>
-          <p class="text-sm text-secondary mb-12">28 ansatte · Retail tech</p>
-          <div style="font-size:.8125rem;color:var(--text-muted);margin-bottom:6px">AI Readiness Score</div>
-          <div class="case-score-bar"><div class="case-score-fill" style="width:88%"></div></div>
-          <div style="font-family:var(--font-d);font-size:1.375rem;font-weight:800;margin-bottom:12px">88 <span class="text-muted text-sm font-d">/100</span></div>
-          <p class="text-sm">Godt positioneret. Rapporten pegede på 3 konkrete AI-use cases med estimeret 2,1M kr. potentiale over 24 mdr.</p>
-        </div>
-      </div>
-      <div class="text-center mt-32">
-        <button class="btn btn-secondary btn-lg" onclick="showScreen('cases')">Se alle cases →</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="section" id="faq">
-    <div class="container-sm">
-      <div class="section-header">
-        <span class="section-eyebrow">Spørgsmål</span>
-        <h2>Hyppige spørgsmål</h2>
-      </div>
-      <div id="faq-list">
-        <div class="faq-item" onclick="toggleFaq(this)">
-          <div class="faq-q">
-            <h4>Hvad analyserer AI Opportunity Engine egentlig?</h4>
-            <div class="faq-toggle">+</div>
-          </div>
-          <div class="faq-a"><p class="text-sm">Vi analyserer otte dimensioner: Digital infrastruktur, datakvalitet, procesmodenhed, AI-adoptionsniveau, konkurrentsituation, kompetenceprofil, organisationsparathed og strategisk alignment. Resultaterne kombineres i en samlet AI Readiness Score med tilhørende handlingsplan.</p></div>
-        </div>
-        <div class="faq-item" onclick="toggleFaq(this)">
-          <div class="faq-q">
-            <h4>Hvad er forskellen på light-analysen og premium-rapporten?</h4>
-            <div class="faq-toggle">+</div>
-          </div>
-          <div class="faq-a"><p class="text-sm">Light-analysen giver dig et overbliksbillede: samlet score, de tre vigtigste risici og 2-3 generelle muligheder. Premium-rapporten er en 40+ siders dybdeanalyse med konkrete business cases, benchmarkdata, fuldt risikokatalog og et møde med en senior analyst.</p></div>
-        </div>
-        <div class="faq-item" onclick="toggleFaq(this)">
-          <div class="faq-q">
-            <h4>Hvem er AI Opportunity Engine bygget til?</h4>
-            <div class="faq-toggle">+</div>
-          </div>
-          <div class="faq-a"><p class="text-sm">Primært til danske virksomhedsledere, CEOs og strategiansvarlige i virksomheder med 20–500 ansatte. Vi har særlig erfaring med B2B servicevirksomheder, rådgivningshuse og produktionsvirksomheder, men analysen er relevant for alle industrier.</p></div>
-        </div>
-        <div class="faq-item" onclick="toggleFaq(this)">
-          <div class="faq-q">
-            <h4>Hvad gør I med mine data?</h4>
-            <div class="faq-toggle">+</div>
-          </div>
-          <div class="faq-a"><p class="text-sm">Dine data bruges udelukkende til at producere din analyse. Vi deler ikke, sælger ikke og bruger ikke dine data til andre formål. Vi er GDPR-compliant og data behandles på EU-servere. Se vores privatlivspolitik for detaljer.</p></div>
-        </div>
-        <div class="faq-item" onclick="toggleFaq(this)">
-          <div class="faq-q">
-            <h4>Hvornår modtager jeg min rapport?</h4>
-            <div class="faq-toggle">+</div>
-          </div>
-          <div class="faq-a"><p class="text-sm">Light-analysen vises umiddelbart. Premium-rapporten leveres typisk inden for 3-5 arbejdsdage. Ekspres-levering (24 timer) er tilgængeligt mod merpris.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA BLOCK -->
-  <section class="section-sm">
-    <div class="container-sm">
-      <div class="cta-block">
-        <div style="position:relative;z-index:1">
-          <span class="section-eyebrow" style="text-align:center;display:block">Klar til at starte?</span>
-          <h2>Find din virksomheds AI-blind vinkel<br>— inden din konkurrent gør det</h2>
-          <p style="max-width:480px;margin:16px auto 32px;text-align:center">Gratis light-analyse på 5 minutter. Ingen kreditkort. Ingen forpligtelse. Kun klarhed.</p>
-          <div class="flex justify-center gap-12 wrap">
-            <button class="btn btn-primary btn-xl" onclick="showScreen('form')">Start gratis analyse →</button>
-            <button class="btn btn-secondary btn-xl">Book et møde</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <div class="nav-logo" style="cursor:default">
-            <div class="nav-logo-mark">AI</div>
-            <div class="nav-logo-name">Opportunity<span>Engine</span></div>
-          </div>
-          <p>Præcise AI-analyser til danske virksomheder. Vi identificerer risici og muligheder, du ikke vidste eksisterede.</p>
-        </div>
-        <div class="footer-col">
-          <h5>Produkt</h5>
-          <a href="#">Gratis analyse</a>
-          <a href="#">Premium rapport</a>
-          <a href="#">Cases</a>
-          <a href="#">Priser</a>
-        </div>
-        <div class="footer-col">
-          <h5>Selskab</h5>
-          <a href="#">Om os</a>
-          <a href="#">Metode</a>
-          <a href="#">Blog</a>
-          <a href="#">Kontakt</a>
-        </div>
-        <div class="footer-col">
-          <h5>Legal</h5>
-          <a href="#">Privatlivspolitik</a>
-          <a href="#">Vilkår og betingelser</a>
-          <a href="#">Cookie-politik</a>
-          <a href="#">GDPR</a>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>© 2026 AI Opportunity Engine ApS · CVR 43 87 21 66</span>
-        <div class="flex gap-12">
-          <span class="badge badge-green">🔒 GDPR-compliant</span>
-          <span class="badge badge-muted">🇩🇰 Dansk selskab</span>
-        </div>
-      </div>
-    </div>
-  </footer>
+<footer>
+  <div class="wrap foot-in">
+    <div class="foot-brand">AI Opportunity <em>Engine</em> — Karakter · Disciplin · Klarhed</div>
+    <div>© 2026 · <a href="https://friisnaes.com">friisnaes.com</a></div>
+  </div>
+</footer>
 </div>
 
-<!-- ═══════════════════════════════════════════════
-     SCREEN: FORM
-     ═══════════════════════════════════════════════ -->
-<div id="screen-form" class="screen">
-  <div style="padding:80px 0 64px">
-    <div class="container-xs">
-
-      <div class="form-header">
-        <div class="badge badge-accent mb-16">Gratis · Ingen forpligtelse</div>
-        <h2>Start din AI-analyse</h2>
-        <p>Vi bruger 5 datapunkter til at generere dit præcise AI-readiness-signal. Tager 5 minutter.</p>
-      </div>
-
-      <!-- Step nav -->
-      <div class="step-nav mb-32" id="step-nav">
-        <div class="step-item active" id="step-item-1">
-          <div class="step-num">1</div>
-          <span class="hide-m">Din profil</span>
-        </div>
-        <div style="flex:1;height:1px;background:var(--border-subtle);margin:0 4px"></div>
-        <div class="step-item" id="step-item-2">
-          <div class="step-num">2</div>
-          <span class="hide-m">Virksomheden</span>
-        </div>
-        <div style="flex:1;height:1px;background:var(--border-subtle);margin:0 4px"></div>
-        <div class="step-item" id="step-item-3">
-          <div class="step-num">3</div>
-          <span class="hide-m">Samtykke</span>
-        </div>
-      </div>
-
-      <!-- Step 1 -->
-      <div id="form-step-1" class="form-card fade-in">
-        <div class="flex items-center justify-between mb-24">
-          <h3 style="font-size:1.125rem;font-weight:700">Om dig</h3>
-          <span class="text-sm text-muted">Trin 1 af 3</span>
-        </div>
-        <div class="g2">
-          <div class="form-group"><label class="form-label">Fornavn <span>*</span></label><input class="form-input" id="f-name" placeholder="Anders"></div>
-          <div class="form-group"><label class="form-label">Efternavn <span>*</span></label><input class="form-input" id="f-lastname" placeholder="Jensen"></div>
-        </div>
-        <div class="form-group"><label class="form-label">Email <span>*</span></label><input class="form-input" id="f-email" type="email" placeholder="anders@virksomhed.dk"></div>
-        <div class="form-group"><label class="form-label">Telefon</label><input class="form-input" id="f-phone" placeholder="+45 21 23 45 67"></div>
-        <div class="form-group"><label class="form-label">Stilling / Titel <span>*</span></label>
-          <select class="form-select" id="f-role">
-            <option value="">Vælg din stilling</option>
-            <option>CEO / Adm. direktør</option>
-            <option>CFO / Økonomidirektør</option>
-            <option>CTO / Teknologidirektør</option>
-            <option>CMO / Marketingdirektør</option>
-            <option>COO / Driftschef</option>
-            <option>Direktør / Partner</option>
-            <option>Strategiansvarlig</option>
-            <option>Digital ansvarlig</option>
-            <option>Anden lederrolle</option>
-          </select>
-        </div>
-        <div class="flex justify-between mt-24">
-          <button class="btn btn-ghost" onclick="showScreen('landing')">← Tilbage</button>
-          <button class="btn btn-primary" onclick="nextStep(2)">Næste →</button>
-        </div>
-      </div>
-
-      <!-- Step 2 -->
-      <div id="form-step-2" class="form-card fade-in" style="display:none">
-        <div class="flex items-center justify-between mb-24">
-          <h3 style="font-size:1.125rem;font-weight:700">Om virksomheden</h3>
-          <span class="text-sm text-muted">Trin 2 af 3</span>
-        </div>
-        <div class="form-group"><label class="form-label">Virksomhedsnavn <span>*</span></label><input class="form-input" id="f-company" placeholder="Acme A/S"></div>
-        <div class="form-group"><label class="form-label">Website</label><input class="form-input" id="f-website" placeholder="www.acme.dk"></div>
-        <div class="g2">
-          <div class="form-group"><label class="form-label">Branche <span>*</span></label>
-            <select class="form-select" id="f-industry">
-              <option value="">Vælg branche</option>
-              <option>B2B Services / Konsulentvirksomhed</option>
-              <option>Teknologi / Software</option>
-              <option>Produktion / Industri</option>
-              <option>Finans / Forsikring</option>
-              <option>Detail / E-commerce</option>
-              <option>Sundhed / Life Science</option>
-              <option>Ejendom / Bygge og anlæg</option>
-              <option>Transport / Logistik</option>
-              <option>Media / Kommunikation</option>
-              <option>Uddannelse / Offentlig sektor</option>
-              <option>Anden branche</option>
-            </select>
-          </div>
-          <div class="form-group"><label class="form-label">Antal ansatte <span>*</span></label>
-            <select class="form-select" id="f-size">
-              <option value="">Vælg størrelse</option>
-              <option>1–10</option>
-              <option>11–25</option>
-              <option>26–50</option>
-              <option>51–100</option>
-              <option>101–250</option>
-              <option>251–500</option>
-              <option>500+</option>
-            </select>
-          </div>
-        </div>
-        <div class="form-group"><label class="form-label">Primær udfordring</label>
-          <select class="form-select" id="f-challenge">
-            <option value="">Hvad er din største udfordring lige nu?</option>
-            <option>Forstå AI's relevans for min forretning</option>
-            <option>Kortlægge vores AI-modenhed</option>
-            <option>Finde de rigtige AI use cases</option>
-            <option>Prioritere AI-investeringer</option>
-            <option>Overbevis bestyrelse / ledelse</option>
-            <option>Implementere AI i praksis</option>
-            <option>Håndtere konkurrenter der bruger AI</option>
-          </select>
-        </div>
-        <div class="flex justify-between mt-24">
-          <button class="btn btn-ghost" onclick="nextStep(1)">← Tilbage</button>
-          <button class="btn btn-primary" onclick="nextStep(3)">Næste →</button>
-        </div>
-      </div>
-
-      <!-- Step 3 -->
-      <div id="form-step-3" class="form-card fade-in" style="display:none">
-        <div class="flex items-center justify-between mb-24">
-          <h3 style="font-size:1.125rem;font-weight:700">Samtykke og start</h3>
-          <span class="text-sm text-muted">Trin 3 af 3</span>
-        </div>
-        <div style="background:var(--bg-elevated);border:1px solid var(--border-default);border-radius:var(--r-lg);padding:20px;margin-bottom:20px">
-          <div class="flex gap-12 mb-12">
-            <span style="font-size:1.25rem">🔒</span>
-            <div>
-              <div class="font-semibold text-sm mb-4">Dine data er beskyttet</div>
-              <p class="text-xs text-muted">Vi bruger dine oplysninger udelukkende til at generere din analyse. Vi deler dem aldrig med tredjepart. Vi overholder GDPR og behandler data på europæiske servere.</p>
-            </div>
-          </div>
-        </div>
-        <label class="form-check mb-12" style="cursor:pointer">
-          <input type="checkbox" id="f-consent1">
-          <div>
-            <div class="text-sm font-semibold mb-4">Analyse og kontakt <span class="text-red">*</span></div>
-            <div class="text-xs text-muted">Jeg accepterer at AI Opportunity Engine behandler mine oplysninger til at generere min analyse og kontakte mig med resultater og relevante tilbud. Jeg kan til enhver tid trække mit samtykke tilbage.</div>
-          </div>
-        </label>
-        <label class="form-check mb-20" style="cursor:pointer">
-          <input type="checkbox" id="f-consent2">
-          <div>
-            <div class="text-sm font-semibold mb-4">Nyhedsbrev (valgfrit)</div>
-            <div class="text-xs text-muted">Jeg ønsker at modtage indsigter, artikler og cases om AI i dansk erhvervsliv. Maks. 2 emails pr. måned.</div>
-          </div>
-        </label>
-        <div style="background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--r-md);padding:14px;margin-bottom:20px">
-          <div class="text-xs text-muted">
-            Ved at starte analysen accepterer du vores <a href="#">Privatlivspolitik</a> og <a href="#">Vilkår og betingelser</a>. 
-            Du kan læse mere om, hvordan vi behandler dine data i vores <a href="#">GDPR-erklæring</a>.
-          </div>
-        </div>
-        <div class="flex justify-between">
-          <button class="btn btn-ghost" onclick="nextStep(2)">← Tilbage</button>
-          <button class="btn btn-primary btn-lg" onclick="startAnalysis()">
-            🚀 Start min analyse
-          </button>
-        </div>
-      </div>
-
+<!-- ══════════ KALIBRERING ══════════ -->
+<div class="screen" id="screen-cal">
+  <div class="wrap-narrow cal">
+    <div class="cal-head">
+      <p class="kicker">Trin 1 af 2</p>
+      <h1 class="sec-h" style="max-width:none">Kalibrering af <span class="cal-domain" id="cal-domain">jeres virksomhed</span></h1>
+      <p>Tre hurtige valg, så estimatet rammer jeres virkelighed og ikke et gennemsnit. Ingen kontaktoplysninger endnu.</p>
+    </div>
+    <div class="cal-q">
+      <h3>Hvilken branche er I tættest på?</h3>
+      <div class="chips" id="chips-branche"></div>
+    </div>
+    <div class="cal-q">
+      <h3>Hvor mange ansatte?</h3>
+      <div class="chips" id="chips-size"></div>
+    </div>
+    <div class="cal-q">
+      <h3>Hvad fylder mest i ledelsen lige nu?</h3>
+      <div class="chips" id="chips-challenge"></div>
+    </div>
+    <div class="cal-actions">
+      <button class="btn btn-petrol btn-lg" id="cal-go" onclick="runAnalysis()" disabled>Kør analysen</button>
+      <span class="cal-hint" id="cal-hint">Vælg ét svar i hver gruppe</span>
     </div>
   </div>
 </div>
 
-<!-- ═══════════════════════════════════════════════
-     SCREEN: ANALYZING
-     ═══════════════════════════════════════════════ -->
-<div id="screen-analyzing" class="screen">
-  <div class="ana-orb"><span class="ana-icon">🧠</span></div>
-  <div class="font-d" style="font-size:1.5rem;font-weight:700;margin-bottom:8px">Analyserer din virksomhed</div>
-  <p class="text-secondary text-sm" id="ana-company-name" style="margin-bottom:4px">Behandler data<span class="dots"><span>.</span><span>.</span><span>.</span></span></p>
-  <p class="text-muted text-xs">Tager typisk 15–30 sekunder</p>
-  <div class="ana-steps" id="ana-steps">
-    <div class="ana-step running" id="ana-1"><div class="ana-step-ico">⟳</div><span>Scanner virksomhedsdata og digital tilstedeværelse</span></div>
-    <div class="ana-step pending" id="ana-2"><div class="ana-step-ico">○</div><span>Analyserer procesmodenhed og datainfrastruktur</span></div>
-    <div class="ana-step pending" id="ana-3"><div class="ana-step-ico">○</div><span>Benchmarker mod 340+ sammenlignelige virksomheder</span></div>
-    <div class="ana-step pending" id="ana-4"><div class="ana-step-ico">○</div><span>Genererer risikoprofil og AI-muligheder</span></div>
-    <div class="ana-step pending" id="ana-5"><div class="ana-step-ico">○</div><span>Færdiggør din AI Readiness Score</span></div>
-  </div>
-</div>
-
-<!-- ═══════════════════════════════════════════════
-     SCREEN: RESULTS
-     ═══════════════════════════════════════════════ -->
-<div id="screen-results" class="screen">
-  <div style="padding:80px 0">
-    <div class="container-sm">
-
-      <!-- Header -->
-      <div class="flex items-center gap-12 mb-24">
-        <button class="btn btn-ghost btn-sm" onclick="showScreen('landing')">← Forside</button>
-        <div class="badge badge-green">✓ Analyse færdig</div>
-      </div>
-
-      <div class="res-top fade-in">
-        <div>
-          <div class="badge badge-muted mb-12" id="res-company-badge">Virksomhedsnavn A/S</div>
-          <h2 style="font-size:1.75rem;font-weight:800;letter-spacing:-.02em;margin-bottom:8px">Din AI Readiness Score</h2>
-          <p class="mb-16">Baseret på 8 analysedimensioner, sammenlignet med 340+ virksomheder i din kategori.</p>
-          <div class="flex gap-12 wrap">
-            <span class="badge badge-red" id="res-risk-count">⚠ 3 kritiske risici</span>
-            <span class="badge badge-green" id="res-opp-count">💡 5 AI-muligheder</span>
-            <span class="badge badge-muted" id="res-benchmark">↑ Bedre end 61% i din branche</span>
-          </div>
-        </div>
-        <div class="res-score">
-          <svg width="110" height="110" viewBox="0 0 110 110">
-            <circle cx="55" cy="55" r="46" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="10"/>
-            <circle cx="55" cy="55" r="46" fill="none" stroke="url(#rg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="289" id="res-score-arc" stroke-dashoffset="76"/>
-            <defs>
-              <linearGradient id="rg" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#14B8A6"/><stop offset="100%" stop-color="#3B82F6"/>
-              </linearGradient>
-            </defs>
-          </svg>
-          <div class="res-score-inner">
-            <div class="res-score-n" id="res-score-n">74</div>
-            <div class="res-score-l">AI SCORE</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Highlights grid -->
-      <div class="g2 mb-20 fade-up-1">
-        <div class="hl-card">
-          <div class="hl-icon" style="background:var(--green-dim)">✓</div>
-          <div>
-            <div class="text-xs text-muted mb-4">Styrke</div>
-            <div class="text-sm font-semibold mb-4" style="color:var(--text-primary)">Stærk digital infrastruktur</div>
-            <p class="text-xs">Din virksomhed har allerede et fundament, AI kan bygge direkte ovenpå. Scorer 78/100 på dette parameter.</p>
-          </div>
-        </div>
-        <div class="hl-card">
-          <div class="hl-icon" style="background:var(--red-dim)">⚠</div>
-          <div>
-            <div class="text-xs text-muted mb-4">Kritisk risiko</div>
-            <div class="text-sm font-semibold mb-4" style="color:var(--text-primary)">Lav AI-adoption i kerneprocesser</div>
-            <p class="text-xs">Kun 23% af jeres primære processer er AI-støttede. Industrigennsnit er 41%. Risiko for produktivitetsgab vokser.</p>
-          </div>
-        </div>
-        <div class="hl-card">
-          <div class="hl-icon" style="background:var(--blue-dim)">📊</div>
-          <div>
-            <div class="text-xs text-muted mb-4">Mulighed</div>
-            <div class="text-sm font-semibold mb-4" style="color:var(--text-primary)">Automatisering af rutinetunge flows</div>
-            <p class="text-xs">Vi identificerede 4–6 processer med høj automatiseringspotentiale. Estimeret besparelse: 8–12 FTE-timer/uge.</p>
-          </div>
-        </div>
-        <div class="hl-card">
-          <div class="hl-icon" style="background:var(--amber-dim)">⏱</div>
-          <div>
-            <div class="text-xs text-muted mb-4">Tidspres</div>
-            <div class="text-sm font-semibold mb-4" style="color:var(--text-primary)">Konkurrenter er i gang</div>
-            <p class="text-xs">Analysen viser, at 3 direkte konkurrenter aktivt investerer i AI-kapacitet. Handlevinduet er 6–12 måneder.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Risks -->
-      <div class="card mb-20 fade-up-2">
-        <div class="flex items-center justify-between mb-16">
-          <h3 style="font-size:1rem;font-weight:700">Top AI-risici identificeret</h3>
-          <span class="badge badge-muted">Light · 3 af 14 vist</span>
-        </div>
-        <div class="risk-row"><div class="risk-dot" style="background:var(--red)"></div><div><div class="text-sm font-semibold mb-2" style="color:var(--text-primary)">Konkurrent-displacement risiko</div><p class="text-xs">Konkurrenter der adopterer AI-kundeservice kan reducere din responstid-fordel markant inden for 12 måneder.</p></div><div class="ml-auto"><span class="badge badge-red shrink-0">Høj</span></div></div>
-        <div class="risk-row"><div class="risk-dot" style="background:var(--amber)"></div><div><div class="text-sm font-semibold mb-2" style="color:var(--text-primary)">Videnssilo-risiko</div><p class="text-xs">Institutionel viden er personafhængig og svær at skalere. AI-tools for videnshåndtering er ikke implementeret.</p></div><div class="ml-auto"><span class="badge badge-amber shrink-0">Medium</span></div></div>
-        <div class="risk-row"><div class="risk-dot" style="background:var(--amber)"></div><div><div class="text-sm font-semibold mb-2" style="color:var(--text-primary)">Talentudfordring</div><p class="text-xs">Ingen synlig AI/data-kompetencestrategi. Risiko for at miste nøglekompetencer til virksomheder med klarere AI-profil.</p></div><div class="ml-auto"><span class="badge badge-amber shrink-0">Medium</span></div></div>
-      </div>
-
-      <!-- Opportunities -->
-      <div class="card mb-24 fade-up-3">
-        <div class="flex items-center justify-between mb-16">
-          <h3 style="font-size:1rem;font-weight:700">AI-muligheder identificeret</h3>
-          <span class="badge badge-muted">Light · 2 af 7 vist</span>
-        </div>
-        <div class="opp-row">
-          <div class="opp-dot"></div>
-          <div>
-            <div class="text-sm font-semibold mb-2" style="color:var(--text-primary)">AI-assisteret rapportgenerering</div>
-            <p class="text-xs mb-8">Automatiser produktion af standardrapporter og kundeanalyser. Estimeret tidsbesparelse: 30–40% på disse opgaver.</p>
-            <div class="flex gap-8"><span class="badge badge-green">Quick win</span><span class="badge badge-muted">0–3 måneder</span></div>
-          </div>
-        </div>
-        <div class="opp-row">
-          <div class="opp-dot"></div>
-          <div>
-            <div class="text-sm font-semibold mb-2" style="color:var(--text-primary)">Intelligent CRM og pipeline-analyse</div>
-            <p class="text-xs mb-8">AI-drevet scoring af salgsmuligheder og automatisk opfølgning. Potentiel forbedring af win-rate med 15–25%.</p>
-            <div class="flex gap-8"><span class="badge badge-blue">Strategisk</span><span class="badge badge-muted">3–9 måneder</span></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Blur gate / upgrade CTA -->
-      <div class="blur-gate fade-up-4">
-        <div class="blur-gate-content card">
-          <h3 class="mb-12">Dybdeanalyse og handlingsplan</h3>
-          <div style="height:100px;background:linear-gradient(90deg,var(--border-subtle) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(var(--border-subtle) 1px,transparent 1px) 0 0/48px 48px;opacity:.3;border-radius:8px"></div>
-          <div class="mt-12 g2">
-            <div style="height:40px;background:var(--bg-elevated);border-radius:8px"></div>
-            <div style="height:40px;background:var(--bg-elevated);border-radius:8px"></div>
-          </div>
-        </div>
-        <div class="blur-gate-overlay">
-          <div class="badge badge-muted mb-16">Premium rapport</div>
-        </div>
-      </div>
-
-      <div class="upgrade-cta mt-4 fade-up-4">
-        <div style="position:relative;z-index:1">
-          <div class="badge badge-accent mb-16">5 yderligere AI-muligheder · Fuld handlingsplan · Business case</div>
-          <h3 style="font-size:1.375rem;font-weight:800;letter-spacing:-.02em;margin-bottom:12px">Få den fulde analyse</h3>
-          <p class="mb-24" style="max-width:460px;margin-left:auto;margin-right:auto">Din light-analyse er overfladen. Premium-rapporten indeholder 40+ siders dybdeanalyse med business case, benchmarkdata og et strategimøde med en senior analyst.</p>
-          <div class="flex justify-center gap-12 wrap mb-16">
-            <button class="btn btn-primary btn-lg">Bestil premium rapport — 4.995 kr.</button>
-            <button class="btn btn-outline btn-lg" onclick="showScreen('dashboard')">Se demoportal →</button>
-          </div>
-          <p class="text-xs text-muted">Typisk ROI: 8–24× rapportprisen inden for 12 måneder · 14 dages tilfredshedsgaranti</p>
-        </div>
-      </div>
-
+<!-- ══════════ ANALYSE ══════════ -->
+<div class="screen" id="screen-ana">
+  <div class="wrap ana">
+    <div class="ana-sheet">
+      <div class="ana-kicker">Fortroligt rapportudkast under udarbejdelse</div>
+      <div class="ana-title" id="ana-title">Analyserer jeres virksomhed</div>
+      <div class="ana-steps" id="ana-steps"></div>
+      <div class="ana-foot">Estimatet kalibreres mod mønstre fra sammenlignelige virksomheder.</div>
     </div>
   </div>
 </div>
 
-<!-- ═══════════════════════════════════════════════
-     SCREEN: CASES
-     ═══════════════════════════════════════════════ -->
-<div id="screen-cases" class="screen">
-  <div style="padding:80px 0">
-    <div class="container">
-      <div class="flex items-center gap-12 mb-40">
-        <button class="btn btn-ghost btn-sm" onclick="showScreen('landing')">← Forside</button>
+<!-- ══════════ RESULTAT ══════════ -->
+<div class="screen" id="screen-res">
+  <div class="wrap res">
+    <div class="res-head">
+      <div>
+        <p class="kicker">Fortroligt rapportudkast</p>
+        <h1 id="res-title">AI-position</h1>
       </div>
-      <div class="section-header" style="text-align:left;max-width:none;margin-bottom:36px">
-        <span class="section-eyebrow">Demo cases</span>
-        <h2>Resultater fra virksomheder<br>vi har analyseret</h2>
-        <p style="max-width:560px">Realistiske analyseeksempler fra fem brancher. Navne er anonymiserede.</p>
-      </div>
-      <div class="cases-grid">
-        <!-- Case 1 -->
-        <div class="case-card" onclick="toggleCase('case-1',this)">
-          <div class="case-industry" style="background:var(--blue-dim)">🏢</div>
-          <div class="flex items-center gap-8 mb-12">
-            <div class="badge badge-blue">B2B Konsulentvirksomhed</div>
-          </div>
-          <h3 style="font-size:1rem;font-weight:700;margin-bottom:4px">Nexus Management Consulting</h3>
-          <p class="text-xs text-muted mb-12">45 ansatte · Strategy & Operations</p>
-          <div style="font-size:.75rem;color:var(--text-muted);margin-bottom:5px">AI Readiness Score</div>
-          <div class="case-score-bar"><div class="case-score-fill" style="width:74%"></div></div>
-          <div class="font-d mb-12" style="font-size:1.5rem;font-weight:800">74 <span class="text-muted text-sm">/100</span></div>
-          <p class="text-xs text-secondary">Stærk processtruktur, kritisk blind vinkel i videnshåndtering og AI-adoption.</p>
-          <div class="flex gap-8 mt-12"><span class="badge badge-red">3 risici</span><span class="badge badge-green">6 muligheder</span></div>
-        </div>
-        <!-- Case 2 -->
-        <div class="case-card" onclick="toggleCase('case-2',this)">
-          <div class="case-industry" style="background:var(--amber-dim)">🏭</div>
-          <div class="flex items-center gap-8 mb-12"><div class="badge badge-amber">Produktion</div></div>
-          <h3 style="font-size:1rem;font-weight:700;margin-bottom:4px">Meridian Precision A/S</h3>
-          <p class="text-xs text-muted mb-12">180 ansatte · Præcisionsindustri</p>
-          <div style="font-size:.75rem;color:var(--text-muted);margin-bottom:5px">AI Readiness Score</div>
-          <div class="case-score-bar"><div class="case-score-fill" style="width:52%"></div></div>
-          <div class="font-d mb-12" style="font-size:1.5rem;font-weight:800">52 <span class="text-muted text-sm">/100</span></div>
-          <p class="text-xs text-secondary">Under benchmark. Høj konkurrentrisiko fra automatiseringstunge aktører på det europæiske marked.</p>
-          <div class="flex gap-8 mt-12"><span class="badge badge-red">5 risici</span><span class="badge badge-green">8 muligheder</span></div>
-        </div>
-        <!-- Case 3 -->
-        <div class="case-card" onclick="toggleCase('case-3',this)">
-          <div class="case-industry" style="background:var(--green-dim)">🛍️</div>
-          <div class="flex items-center gap-8 mb-12"><div class="badge badge-green">E-commerce</div></div>
-          <h3 style="font-size:1rem;font-weight:700;margin-bottom:4px">Vantage Nordic ApS</h3>
-          <p class="text-xs text-muted mb-12">28 ansatte · Retail tech</p>
-          <div style="font-size:.75rem;color:var(--text-muted);margin-bottom:5px">AI Readiness Score</div>
-          <div class="case-score-bar"><div class="case-score-fill" style="width:88%"></div></div>
-          <div class="font-d mb-12" style="font-size:1.5rem;font-weight:800">88 <span class="text-muted text-sm">/100</span></div>
-          <p class="text-xs text-secondary">Godt positioneret. 3 konkrete AI use cases med estimeret 2,1M kr. potentiale over 24 måneder.</p>
-          <div class="flex gap-8 mt-12"><span class="badge badge-amber">2 risici</span><span class="badge badge-green">9 muligheder</span></div>
-        </div>
-        <!-- Case 4 -->
-        <div class="case-card" onclick="toggleCase('case-4',this)">
-          <div class="case-industry" style="background:var(--purple-dim)">⚖️</div>
-          <div class="flex items-center gap-8 mb-12"><div class="badge badge-purple">Professionelle services</div></div>
-          <h3 style="font-size:1rem;font-weight:700;margin-bottom:4px">Hartmann & Co. Advokater</h3>
-          <p class="text-xs text-muted mb-12">62 ansatte · Erhvervsadvokatur</p>
-          <div style="font-size:.75rem;color:var(--text-muted);margin-bottom:5px">AI Readiness Score</div>
-          <div class="case-score-bar"><div class="case-score-fill" style="width:39%"></div></div>
-          <div class="font-d mb-12" style="font-size:1.5rem;font-weight:800">39 <span class="text-muted text-sm">/100</span></div>
-          <p class="text-xs text-secondary">Lavt modenhedsniveau. Legal tech-konkurrenter med AI truer kerneforretningen inden for dokumentanalyse.</p>
-          <div class="flex gap-8 mt-12"><span class="badge badge-red">7 risici</span><span class="badge badge-green">5 muligheder</span></div>
-        </div>
-        <!-- Case 5 -->
-        <div class="case-card" onclick="toggleCase('case-5',this)">
-          <div class="case-industry" style="background:var(--accent-dim)">🚚</div>
-          <div class="flex items-center gap-8 mb-12"><div class="badge badge-accent">Logistik</div></div>
-          <h3 style="font-size:1rem;font-weight:700;margin-bottom:4px">Corridor Logistics Denmark</h3>
-          <p class="text-xs text-muted mb-12">95 ansatte · 3PL / Freight</p>
-          <div style="font-size:.75rem;color:var(--text-muted);margin-bottom:5px">AI Readiness Score</div>
-          <div class="case-score-bar"><div class="case-score-fill" style="width:61%"></div></div>
-          <div class="font-d mb-12" style="font-size:1.5rem;font-weight:800">61 <span class="text-muted text-sm">/100</span></div>
-          <p class="text-xs text-secondary">Midt i transformationen. AI-ruteplanlægning alene kan reducere brændstofforbrug med 12–18%.</p>
-          <div class="flex gap-8 mt-12"><span class="badge badge-amber">4 risici</span><span class="badge badge-green">7 muligheder</span></div>
-        </div>
-      </div>
+      <div class="res-meta" id="res-meta"></div>
+    </div>
 
-      <!-- Expanded case details -->
-      <div class="case-detail" id="case-1">
-        <div class="flex items-center justify-between mb-24">
-          <h3 style="font-size:1.25rem;font-weight:800">Nexus Management Consulting — Fuldt analyseudkast</h3>
-          <button class="btn btn-ghost btn-sm" onclick="closeCase()">Luk ×</button>
-        </div>
-        <div class="g3 mb-24">
-          <div><div class="text-xs text-muted mb-4 label">Branche</div><div class="text-sm text-primary font-semibold">Management Consulting</div></div>
-          <div><div class="text-xs text-muted mb-4 label">Størrelse</div><div class="text-sm text-primary font-semibold">45 ansatte</div></div>
-          <div><div class="text-xs text-muted mb-4 label">Marked</div><div class="text-sm text-primary font-semibold">B2B · Primært DK + Norden</div></div>
-        </div>
-        <div class="g2 mb-24">
-          <div>
-            <div class="text-sm font-semibold text-primary mb-12">Dimensionsscoring</div>
-            <div class="flex items-center gap-12 mb-10"><span class="text-xs text-secondary" style="width:140px">Procesmodenhed</span><div class="case-dim-bar" style="flex:1"><div class="case-dim-fill" style="width:82%"></div></div><span class="text-xs font-m text-muted" style="width:28px;text-align:right">82</span></div>
-            <div class="flex items-center gap-12 mb-10"><span class="text-xs text-secondary" style="width:140px">Digital infrastruktur</span><div class="case-dim-bar" style="flex:1"><div class="case-dim-fill" style="width:76%"></div></div><span class="text-xs font-m text-muted" style="width:28px;text-align:right">76</span></div>
-            <div class="flex items-center gap-12 mb-10"><span class="text-xs text-secondary" style="width:140px">Data-kvalitet</span><div class="case-dim-bar" style="flex:1"><div class="case-dim-fill" style="width:68%"></div></div><span class="text-xs font-m text-muted" style="width:28px;text-align:right">68</span></div>
-            <div class="flex items-center gap-12 mb-10"><span class="text-xs text-secondary" style="width:140px">AI-adoption</span><div class="case-dim-bar" style="flex:1"><div class="case-dim-fill" style="width:43%;background:linear-gradient(90deg,#f59e0b,#ef4444)"></div></div><span class="text-xs font-m text-muted" style="width:28px;text-align:right">43</span></div>
-            <div class="flex items-center gap-12"><span class="text-xs text-secondary" style="width:140px">Org. parathed</span><div class="case-dim-bar" style="flex:1"><div class="case-dim-fill" style="width:71%"></div></div><span class="text-xs font-m text-muted" style="width:28px;text-align:right">71</span></div>
-          </div>
-          <div>
-            <div class="text-sm font-semibold text-primary mb-12">Top risici</div>
-            <div class="opp-row" style="padding:8px 0"><div class="opp-dot" style="background:var(--red)"></div><div><div class="text-xs font-semibold text-primary mb-2">AI-native konkurrenter</div><p class="text-xs">Globale management consulting firmaer lancerer AI-drevne analysetools der kan undercut prisen med 30–50%.</p></div></div>
-            <div class="opp-row" style="padding:8px 0"><div class="opp-dot" style="background:var(--amber)"></div><div><div class="text-xs font-semibold text-primary mb-2">Knowledge management gap</div><p class="text-xs">Ingen skalerbar vidensbase. Senior-rådgiveres ekspertise eksisterer kun i deres hoveder.</p></div></div>
-            <div class="opp-row" style="padding:8px 0"><div class="opp-dot" style="background:var(--amber)"></div><div><div class="text-xs font-semibold text-primary mb-2">Rapport-commoditisering</div><p class="text-xs">Standardrapporter fra Nexus kan produceres af GPT-4 i under 20% af nuværende tid og pris.</p></div></div>
-          </div>
-        </div>
-        <div style="background:linear-gradient(135deg,var(--bg-elevated),var(--accent-dim));border:1px solid rgba(20,184,166,.2);border-radius:var(--r-lg);padding:24px;text-align:center">
-          <div class="text-sm text-muted mb-8">For det fulde billede af Nexus — inkl. 6 AI-muligheder, business case og prioriteret roadmap</div>
-          <button class="btn btn-primary" onclick="showScreen('form')">Bestil tilsvarende analyse for din virksomhed</button>
-        </div>
-      </div>
+    <div class="res-grid">
+      <aside class="score-card">
+        <div class="score-big"><b id="res-score">–</b><span>AI Readiness<br>/ 100</span></div>
+        <div class="score-verdict" id="res-verdict"></div>
+        <div id="res-dims"></div>
+        <p class="score-note">Estimat baseret på jeres profil og branchedata. Premium-rapporten beregner alle fem dimensioner på jeres egne oplysninger.</p>
+      </aside>
 
-      <div class="case-detail" id="case-2">
-        <div class="flex items-center justify-between mb-24">
-          <h3 style="font-size:1.25rem;font-weight:800">Meridian Precision A/S — Analyseudkast</h3>
-          <button class="btn btn-ghost btn-sm" onclick="closeCase()">Luk ×</button>
+      <div>
+        <div class="res-sec">
+          <h2>Kritiske risici</h2>
+          <p class="sub">To fund er åbnet. Resten af kataloget er forseglet til Premium-rapporten.</p>
+          <div id="res-risks"></div>
+          <div id="res-risks-locked"></div>
         </div>
-        <div class="g3 mb-24">
-          <div><div class="text-xs text-muted mb-4 label">Branche</div><div class="text-sm text-primary font-semibold">Præcisionsindustri / OEM</div></div>
-          <div><div class="text-xs text-muted mb-4 label">Størrelse</div><div class="text-sm text-primary font-semibold">180 ansatte</div></div>
-          <div><div class="text-xs text-muted mb-4 label">Marked</div><div class="text-sm text-primary font-semibold">B2B · DK + EU eksport</div></div>
+
+        <div class="res-sec">
+          <h2>Muligheder med tal på</h2>
+          <p class="sub" id="res-opp-sub">Én mulighed er åbnet med værdiestimat.</p>
+          <div id="res-opps"></div>
+          <div id="res-opps-locked"></div>
         </div>
-        <div style="background:var(--red-dim);border:1px solid rgba(239,68,68,.2);border-radius:var(--r-lg);padding:20px;margin-bottom:24px">
-          <div class="flex gap-12">
-            <span style="font-size:1.5rem">🚨</span>
-            <div>
-              <div class="text-sm font-semibold text-primary mb-4">Kritisk advarselsindikator</div>
-              <p class="text-xs">Meridian scorer 52/100 — under branchebenchmark på 64. Identifikation af 3 direkte konkurrenter der aktivt implementerer AI-drevet produktionsoptimering. Estimeret produktivitetsgab om 18 måneder: 22–35%.</p>
-            </div>
+
+        <div class="gate" id="gate">
+          <h3>Åbn én forseglet sektion mere — og gem udkastet</h3>
+          <p>Skriv jeres e-mail, så åbner vi dimensionen <em id="gate-dim">Ledelse</em> og sender et link til rapportudkastet, så I kan dele det internt.</p>
+          <form class="gate-form" onsubmit="unlockGate(event)">
+            <input class="url-input" type="email" id="gate-email" placeholder="navn@virksomhed.dk" aria-label="E-mail" required>
+            <button class="btn btn-ink" type="submit">Åbn og gem</button>
+          </form>
+        </div>
+
+        <div class="comp">
+          <h3>Hold jer op mod en navngiven konkurrent</h3>
+          <p>Indsæt en konkurrents web-adresse og se jeres positioner side om side. Konkurrentbilledet åbnes i Premium-rapporten.</p>
+          <form class="gate-form" onsubmit="compAdd(event)">
+            <input class="url-input" type="text" inputmode="url" id="comp-url" placeholder="konkurrent.dk" aria-label="Konkurrentens web-adresse">
+            <button class="btn btn-ghost" type="submit">Sammenlign</button>
+          </form>
+          <div class="comp-grid" id="comp-grid" style="display:none">
+            <div class="comp-cell"><span class="lbl" id="comp-you-name">Jer</span><b id="comp-you-score">–</b>AI Readiness</div>
+            <div class="comp-cell blur"><span class="lbl" id="comp-them-name">Konkurrent</span><b>67</b><span class="seal">Forseglet — åbnes i Premium</span></div>
           </div>
         </div>
-        <div style="background:linear-gradient(135deg,var(--bg-elevated),var(--accent-dim));border:1px solid rgba(20,184,166,.2);border-radius:var(--r-lg);padding:24px;text-align:center">
-          <div class="text-sm text-muted mb-8">Hent den fulde analyse inkl. 8 specifikke AI-initiativer for produktionssektoren</div>
-          <button class="btn btn-primary" onclick="showScreen('form')">Bestil analyse for din produktionsvirksomhed</button>
-        </div>
-      </div>
 
-      <div class="case-detail" id="case-3">
-        <div class="flex items-center justify-between mb-24">
-          <h3 style="font-size:1.25rem;font-weight:800">Vantage Nordic — Analyseudkast</h3>
-          <button class="btn btn-ghost btn-sm" onclick="closeCase()">Luk ×</button>
-        </div>
-        <div style="background:var(--green-dim);border:1px solid rgba(16,185,129,.2);border-radius:var(--r-lg);padding:20px;margin-bottom:24px">
-          <div class="flex gap-12"><span style="font-size:1.5rem">🚀</span>
-            <div><div class="text-sm font-semibold text-primary mb-4">Stærk AI-positionering</div><p class="text-xs">Vantage scorer 88/100 — toppen af e-commerce segmentet. Analysen identificerede 3 konkrete AI use cases med et estimeret 2,1M kr. værdi-potentiale over 24 måneder. Quick wins kan implementeres inden for 6 uger.</p></div>
+        <div class="paywall">
+          <p class="kicker">Premium-rapport</p>
+          <h2 id="pay-head">Rapporten om jeres virksomhed findes allerede. I mangler kun at bryde seglet.</h2>
+          <p><span id="pay-locked-count">Ni</span> sektioner er forseglet: fuldt risikokatalog, alle use cases med business case, 12-måneders roadmap, konkurrentbillede og bestyrelses-siden — plus 60 minutters gennemgang med en senior rådgiver.</p>
+          <div class="pay-row">
+            <div><span class="price">4.995 kr. <small>ekskl. moms</small></span><br><span class="strike">Normalpris 7.995 kr.</span></div>
+            <button class="btn btn-paper btn-lg" onclick="openWaitlist('premium')">Reservér introduktionspris</button>
+            <a href="#" onclick="openWaitlist('forloeb');return false" style="color:#C6D6D0">eller tag en indledende samtale om et strategiforløb</a>
           </div>
-        </div>
-        <div style="background:linear-gradient(135deg,var(--bg-elevated),var(--accent-dim));border:1px solid rgba(20,184,166,.2);border-radius:var(--r-lg);padding:24px;text-align:center">
-          <button class="btn btn-primary" onclick="showScreen('form')">Bestil tilsvarende analyse for din e-commerce virksomhed</button>
-        </div>
-      </div>
-
-      <div class="case-detail" id="case-4">
-        <div class="flex items-center justify-between mb-24">
-          <h3 style="font-size:1.25rem;font-weight:800">Hartmann & Co. — Analyseudkast</h3>
-          <button class="btn btn-ghost btn-sm" onclick="closeCase()">Luk ×</button>
-        </div>
-        <div style="background:var(--red-dim);border:1px solid rgba(239,68,68,.2);border-radius:var(--r-lg);padding:20px;margin-bottom:24px">
-          <div class="flex gap-12"><span style="font-size:1.5rem">⚖️</span>
-            <div><div class="text-sm font-semibold text-primary mb-4">Legal tech disruption — score 39/100</div><p class="text-xs">Legal AI-tools kan producere standard kontrakttjek og due diligence summaries på 5% af nuværende tid. Hartmanns differentieringsevne er stærkt afhængig af relationsnetværk, men nyt klientindtag påvirkes allerede af AI-native konkurrenter.</p></div>
-          </div>
-        </div>
-        <div style="background:linear-gradient(135deg,var(--bg-elevated),var(--accent-dim));border:1px solid rgba(20,184,166,.2);border-radius:var(--r-lg);padding:24px;text-align:center">
-          <button class="btn btn-primary" onclick="showScreen('form')">Bestil analyse for din juridiske virksomhed</button>
-        </div>
-      </div>
-
-      <div class="case-detail" id="case-5">
-        <div class="flex items-center justify-between mb-24">
-          <h3 style="font-size:1.25rem;font-weight:800">Corridor Logistics — Analyseudkast</h3>
-          <button class="btn btn-ghost btn-sm" onclick="closeCase()">Luk ×</button>
-        </div>
-        <div style="background:var(--accent-dim);border:1px solid rgba(20,184,166,.2);border-radius:var(--r-lg);padding:20px;margin-bottom:24px">
-          <div class="flex gap-12"><span style="font-size:1.5rem">🚚</span>
-            <div><div class="text-sm font-semibold text-primary mb-4">Konkret ROI-potentiale identificeret</div><p class="text-xs">AI-baseret ruteplanlægning kan reducere brændstofforbrug 12–18%. Predictive maintenance kan reducere nedetid 25–40%. Disse to use cases alene repræsenterer 1,8–3,2M kr. besparelse/år for Corridors flådestørrelse.</p></div>
-          </div>
-        </div>
-        <div style="background:linear-gradient(135deg,var(--bg-elevated),var(--accent-dim));border:1px solid rgba(20,184,166,.2);border-radius:var(--r-lg);padding:24px;text-align:center">
-          <button class="btn btn-primary" onclick="showScreen('form')">Bestil analyse for din logistikvirksomhed</button>
-        </div>
-      </div>
-
-      <div class="mt-48 cta-block">
-        <div style="position:relative;z-index:1;text-align:center">
-          <h3 style="font-size:1.5rem;font-weight:800;margin-bottom:12px">Klar til at se tallene for din virksomhed?</h3>
-          <p class="mb-24" style="max-width:420px;margin-left:auto;margin-right:auto">Gratis light-analyse på 5 minutter. Se din AI Readiness Score, top-risici og muligheder.</p>
-          <button class="btn btn-primary btn-lg" onclick="showScreen('form')">Start gratis analyse →</button>
         </div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ═══════════════════════════════════════════════
-     SCREEN: LOGIN
-     ═══════════════════════════════════════════════ -->
-<div id="screen-login" class="screen">
-  <div class="login-card">
-    <div class="nav-logo mb-28" style="justify-content:center;cursor:default">
-      <div class="nav-logo-mark">AI</div>
-      <div class="nav-logo-name">Opportunity<span>Engine</span></div>
-    </div>
-    <h2 style="font-size:1.375rem;font-weight:800;letter-spacing:-.02em;margin-bottom:6px;text-align:center">Log ind på din portal</h2>
-    <p class="text-sm text-center mb-28">Se dine analyser og rapporter</p>
-    <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="din@email.dk" value="demo@virksomhed.dk"></div>
-    <div class="form-group mb-24"><label class="form-label">Adgangskode</label><input class="form-input" type="password" value="••••••••"></div>
-    <button class="btn btn-primary btn-full btn-lg mb-16" onclick="showScreen('dashboard')">Log ind →</button>
-    <div class="text-center mb-16">
-      <a href="#" class="text-sm">Glemt adgangskode?</a>
-    </div>
-    <hr class="divider">
-    <div class="text-center">
-      <span class="text-sm text-muted">Har du ikke en konto? </span>
-      <a href="#" class="text-sm" onclick="showScreen('form');return false">Start gratis analyse</a>
-    </div>
-    <div class="mt-20 text-center">
-      <button class="btn btn-ghost btn-sm" onclick="showScreen('landing')">← Tilbage til forsiden</button>
-    </div>
+<!-- ══════════ WAITLIST MODAL ══════════ -->
+<div class="modal-bg" id="modal-bg" role="dialog" aria-modal="true" aria-labelledby="modal-h">
+  <div class="modal">
+    <button class="close" onclick="closeWaitlist()" aria-label="Luk">✕</button>
+    <h3 id="modal-h">Reservér introduktionsprisen</h3>
+    <p id="modal-p">Premium-rapporten åbner om kort tid. Skriv jer op, så holder vi introduktionsprisen på 4.995 kr. til jer — uden forpligtelse.</p>
+    <form class="gate-form" style="max-width:none" onsubmit="waitlistSubmit(event)">
+      <input class="url-input" type="email" id="wl-email" placeholder="navn@virksomhed.dk" aria-label="E-mail" required>
+      <button class="btn btn-petrol" type="submit">Skriv mig op</button>
+    </form>
+    <p id="modal-ok" style="display:none;color:var(--green);margin-top:14px;font-weight:500">Tak — I hører fra os, så snart rapporten åbner.</p>
   </div>
 </div>
 
-<!-- ═══════════════════════════════════════════════
-     SCREEN: DASHBOARD
-     ═══════════════════════════════════════════════ -->
-<div id="screen-dashboard" class="screen">
-  <div class="dash-layout">
-    <!-- Sidebar -->
-    <nav class="sidebar">
-      <div class="sb-section">
-        <div class="sb-label">Overblik</div>
-        <div class="sb-item active"><span class="sb-ico">📊</span> Dashboard</div>
-        <div class="sb-item"><span class="sb-ico">📄</span> Mine rapporter <span class="sb-badge">2</span></div>
-        <div class="sb-item" onclick="showScreen('report')"><span class="sb-ico">🔍</span> AI Score detaljer</div>
-      </div>
-      <div class="sb-section">
-        <div class="sb-label">Indsatser</div>
-        <div class="sb-item"><span class="sb-ico">🗺️</span> Roadmap</div>
-        <div class="sb-item"><span class="sb-ico">⚠️</span> Risici</div>
-        <div class="sb-item"><span class="sb-ico">💡</span> Muligheder</div>
-      </div>
-      <div class="sb-section">
-        <div class="sb-label">Konto</div>
-        <div class="sb-item"><span class="sb-ico">⚙️</span> Indstillinger</div>
-        <div class="sb-item" onclick="showScreen('landing')"><span class="sb-ico">🚪</span> Log ud</div>
-      </div>
-    </nav>
-
-    <!-- Main content -->
-    <main class="main">
-      <!-- Top bar -->
-      <div class="flex items-center justify-between mb-28">
-        <div>
-          <div class="text-xs text-muted mb-4">Velkommen tilbage</div>
-          <h2 style="font-size:1.375rem;font-weight:800;letter-spacing:-.02em">Anders Jensen</h2>
-          <p class="text-xs text-muted">Acme A/S · CEO · Senest analyseret 14. marts 2026</p>
-        </div>
-        <div class="flex gap-10">
-          <button class="btn btn-secondary btn-sm" onclick="showScreen('report')">Se rapport</button>
-          <button class="btn btn-primary btn-sm">Opgrader →</button>
-        </div>
-      </div>
-
-      <!-- Metrics row -->
-      <div class="g4 mb-24">
-        <div class="metric-card">
-          <div class="text-xs text-muted mb-8 label">AI Readiness Score</div>
-          <div class="metric-n">74</div>
-          <div class="metric-delta delta-up">↑ +6 fra sidst</div>
-        </div>
-        <div class="metric-card">
-          <div class="text-xs text-muted mb-8 label">Risici identificeret</div>
-          <div class="metric-n text-red">3</div>
-          <div class="metric-delta delta-neutral">Uændret</div>
-        </div>
-        <div class="metric-card">
-          <div class="text-xs text-muted mb-8 label">AI-muligheder</div>
-          <div class="metric-n text-green">5</div>
-          <div class="metric-delta delta-up">↑ +2 nye</div>
-        </div>
-        <div class="metric-card">
-          <div class="text-xs text-muted mb-8 label">Brancheplads</div>
-          <div class="metric-n">Top 39%</div>
-          <div class="metric-delta delta-neutral">B2B Services</div>
-        </div>
-      </div>
-
-      <!-- Content grid -->
-      <div class="g2" style="gap:24px">
-
-        <!-- Left: Score breakdown + roadmap -->
-        <div>
-          <!-- Score breakdown -->
-          <div class="card mb-20">
-            <div class="flex items-center justify-between mb-20">
-              <h3 style="font-size:.9375rem;font-weight:700">AI Score — dimensioner</h3>
-              <button class="btn btn-ghost btn-sm" onclick="showScreen('report')">Se detaljer →</button>
-            </div>
-            <div class="flex items-center gap-12 mb-12"><span class="text-xs text-secondary" style="width:130px">Procesmodenhed</span><div class="mini-bar-track" style="flex:1"><div class="mini-bar-fill" style="width:82%;background:linear-gradient(90deg,#14b8a6,#3b82f6)"></div></div><span class="font-m text-xs text-muted" style="width:28px;text-align:right">82</span></div>
-            <div class="flex items-center gap-12 mb-12"><span class="text-xs text-secondary" style="width:130px">Digital infrastruktur</span><div class="mini-bar-track" style="flex:1"><div class="mini-bar-fill" style="width:78%;background:linear-gradient(90deg,#14b8a6,#3b82f6)"></div></div><span class="font-m text-xs text-muted" style="width:28px;text-align:right">78</span></div>
-            <div class="flex items-center gap-12 mb-12"><span class="text-xs text-secondary" style="width:130px">Data-kvalitet</span><div class="mini-bar-track" style="flex:1"><div class="mini-bar-fill" style="width:71%;background:linear-gradient(90deg,#14b8a6,#3b82f6)"></div></div><span class="font-m text-xs text-muted" style="width:28px;text-align:right">71</span></div>
-            <div class="flex items-center gap-12 mb-12"><span class="text-xs text-secondary" style="width:130px">Org. parathed</span><div class="mini-bar-track" style="flex:1"><div class="mini-bar-fill" style="width:65%;background:linear-gradient(90deg,#14b8a6,#3b82f6)"></div></div><span class="font-m text-xs text-muted" style="width:28px;text-align:right">65</span></div>
-            <div class="flex items-center gap-12 mb-12"><span class="text-xs text-secondary" style="width:130px">AI-adoption</span><div class="mini-bar-track" style="flex:1"><div class="mini-bar-fill" style="width:43%;background:linear-gradient(90deg,#f59e0b,#ef4444)"></div></div><span class="font-m text-xs text-muted" style="width:28px;text-align:right">43</span></div>
-            <div class="flex items-center gap-12"><span class="text-xs text-secondary" style="width:130px">Strategisk vision</span><div class="mini-bar-track" style="flex:1"><div class="mini-bar-fill" style="width:55%;background:linear-gradient(90deg,#f59e0b,#3b82f6)"></div></div><span class="font-m text-xs text-muted" style="width:28px;text-align:right">55</span></div>
-          </div>
-
-          <!-- Roadmap -->
-          <div class="card">
-            <div class="flex items-center justify-between mb-20">
-              <h3 style="font-size:.9375rem;font-weight:700">Prioriteret roadmap</h3>
-              <span class="badge badge-muted">Preview</span>
-            </div>
-            <div class="roadmap-row roadmap-now">
-              <div style="display:flex;flex-direction:column;align-items:center;padding-top:4px">
-                <div style="width:12px;height:12px;border-radius:50%;background:var(--accent);flex-shrink:0"></div>
-                <div style="width:1px;flex:1;background:var(--border-subtle);margin-top:6px"></div>
-              </div>
-              <div style="padding-bottom:16px">
-                <div class="flex gap-8 mb-6"><span class="badge badge-green">Quick win</span><span class="badge badge-muted">0–3 mdr.</span></div>
-                <div class="text-sm font-semibold text-primary mb-4">AI-assisteret mødenotat og opfølgning</div>
-                <p class="text-xs">Implementer AI-notat tool. Est. besparelse 2 timer/medarbejder/uge. Investering: ~15.000 kr. setup.</p>
-              </div>
-            </div>
-            <div class="roadmap-row roadmap-soon">
-              <div style="display:flex;flex-direction:column;align-items:center;padding-top:4px">
-                <div style="width:12px;height:12px;border-radius:50%;background:transparent;border:2px solid var(--blue);flex-shrink:0"></div>
-                <div style="width:1px;flex:1;background:var(--border-subtle);margin-top:6px"></div>
-              </div>
-              <div style="padding-bottom:16px">
-                <div class="flex gap-8 mb-6"><span class="badge badge-blue">Strategisk</span><span class="badge badge-muted">3–9 mdr.</span></div>
-                <div class="text-sm font-semibold text-primary mb-4">Intelligent CRM og pipeline-forudsigelse</div>
-                <p class="text-xs">AI-scoring af leads og salgsmuligheder. Estimeret win-rate forbedring: 15–25%.</p>
-              </div>
-            </div>
-            <div class="roadmap-row roadmap-later">
-              <div style="display:flex;flex-direction:column;align-items:center;padding-top:4px">
-                <div style="width:12px;height:12px;border-radius:50%;background:transparent;border:2px solid var(--border-emphasis);flex-shrink:0"></div>
-              </div>
-              <div>
-                <div class="flex gap-8 mb-6"><span class="badge badge-muted">Transformativt</span><span class="badge badge-muted">9–18 mdr.</span></div>
-                <div class="text-sm font-semibold text-primary mb-4">AI-drevet videnbase og rådgivningsplatform</div>
-                <p class="text-xs text-muted">Skalerbar vidensbase — låser op for vækst uden lineær headcount-stigning.</p>
-              </div>
-            </div>
-            <div style="background:linear-gradient(to bottom,transparent,var(--bg-card));padding:20px;text-align:center;margin-top:4px;border-radius:0 0 var(--r-lg) var(--r-lg)">
-              <div class="text-xs text-muted mb-8">5 yderligere indsatser i premium-rapporten</div>
-              <button class="btn btn-outline btn-sm">Opgrader for fuldt roadmap</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right: Reports + next steps -->
-        <div>
-          <!-- Reports -->
-          <div class="card mb-20">
-            <div class="flex items-center justify-between mb-16">
-              <h3 style="font-size:.9375rem;font-weight:700">Mine rapporter</h3>
-            </div>
-            <div class="report-row" onclick="showScreen('report')">
-              <div class="report-ico" style="background:var(--accent-dim)">📊</div>
-              <div style="flex:1">
-                <div class="text-sm font-semibold text-primary mb-2">AI Readiness Analyse — Light</div>
-                <div class="text-xs text-muted">Acme A/S · 14. marts 2026</div>
-              </div>
-              <div><span class="badge badge-green">Klar</span></div>
-            </div>
-            <div class="report-row">
-              <div class="report-ico" style="background:var(--border-subtle);opacity:.5">🔒</div>
-              <div style="flex:1">
-                <div class="text-sm font-semibold mb-2" style="color:var(--text-muted)">Premium Rapport</div>
-                <div class="text-xs text-muted">Fuld analyse · 40+ sider</div>
-              </div>
-              <button class="btn btn-primary btn-sm">Bestil</button>
-            </div>
-          </div>
-
-          <!-- Next steps -->
-          <div class="card mb-20">
-            <h3 style="font-size:.9375rem;font-weight:700;margin-bottom:16px">Næste skridt</h3>
-            <div class="flex gap-12 mb-12 items-start">
-              <div style="width:28px;height:28px;border-radius:50%;background:var(--accent-dim);color:var(--accent-light);font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">1</div>
-              <div><div class="text-sm font-semibold text-primary mb-2">Læs din light-analyse</div><p class="text-xs">Forstå de 3 risici og 5 muligheder vi har identificeret for Acme.</p></div>
-            </div>
-            <div class="flex gap-12 mb-12 items-start">
-              <div style="width:28px;height:28px;border-radius:50%;background:var(--blue-dim);color:var(--blue-light);font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">2</div>
-              <div><div class="text-sm font-semibold text-primary mb-2">Book et strategimøde</div><p class="text-xs">30 min. gennemgang af din analyse med en senior AI-analyst. Gratis for premium-kunder.</p></div>
-            </div>
-            <div class="flex gap-12 items-start">
-              <div style="width:28px;height:28px;border-radius:50%;background:var(--border-subtle);color:var(--text-muted);font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">3</div>
-              <div><div class="text-sm font-semibold mb-2" style="color:var(--text-muted)">Opgrader til premium</div><p class="text-xs text-muted">Få det fulde billede inkl. business case, benchmarkdata og prioriteret handlingsplan.</p></div>
-            </div>
-          </div>
-
-          <!-- Upgrade CTA -->
-          <div style="background:linear-gradient(135deg,var(--bg-card),rgba(20,184,166,.04));border:1px solid rgba(20,184,166,.2);border-radius:var(--r-xl);padding:24px;text-align:center">
-            <div class="text-xs text-muted mb-8 label">Premium rapport</div>
-            <h4 style="font-size:1rem;font-weight:700;margin-bottom:8px">Klar til det fulde billede?</h4>
-            <p class="text-xs mb-16">40+ siders analyse med business case, benchmarks og strategimøde.</p>
-            <div class="font-d mb-12" style="font-size:1.5rem;font-weight:800">4.995 kr. <span class="text-muted text-sm">eks. moms</span></div>
-            <button class="btn btn-primary btn-full">Bestil premium rapport →</button>
-            <div class="text-xs text-muted mt-8">14 dages tilfredshedsgaranti</div>
-          </div>
-        </div>
-      </div>
-    </main>
-  </div>
-</div>
-
-<!-- ═══════════════════════════════════════════════
-     SCREEN: REPORT
-     ═══════════════════════════════════════════════ -->
-<div id="screen-report" class="screen">
-  <div style="padding:32px 0 80px">
-    <div class="container">
-      <div class="flex items-center gap-12 mb-28">
-        <button class="btn btn-ghost btn-sm" onclick="showScreen('dashboard')">← Dashboard</button>
-        <span class="badge badge-green">✓ Rapport klar</span>
-        <span class="badge badge-muted">Light version</span>
-      </div>
-    </div>
-    <div class="report-wrap">
-      <div class="report-body">
-
-        <!-- Header -->
-        <div class="card card-accent mb-32">
-          <div class="flex items-center justify-between mb-20">
-            <div>
-              <div class="text-xs text-muted mb-4 label">AI Readiness Analyse</div>
-              <h2 style="font-size:1.5rem;font-weight:800;letter-spacing:-.02em;margin-bottom:4px">Acme A/S</h2>
-              <p class="text-xs text-muted">Analyseret 14. marts 2026 · 8 dimensioner · Benchmark: B2B Services, 45–100 ansatte</p>
-            </div>
-            <div class="res-score" style="width:90px;height:90px">
-              <svg width="90" height="90" viewBox="0 0 90 90">
-                <circle cx="45" cy="45" r="36" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="8"/>
-                <circle cx="45" cy="45" r="36" fill="none" stroke="url(#rg2)" stroke-width="8" stroke-linecap="round" stroke-dasharray="226" stroke-dashoffset="58"/>
-                <defs><linearGradient id="rg2" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#14B8A6"/><stop offset="100%" stop-color="#3B82F6"/></linearGradient></defs>
-              </svg>
-              <div class="res-score-inner">
-                <div class="res-score-n" style="font-size:1.5rem">74</div>
-                <div class="res-score-l">SCORE</div>
-              </div>
-            </div>
-          </div>
-          <div class="g3">
-            <div><div class="text-xs text-muted mb-4">Virksomhed</div><div class="text-sm font-semibold text-primary">Acme A/S</div></div>
-            <div><div class="text-xs text-muted mb-4">Branche</div><div class="text-sm font-semibold text-primary">B2B Services</div></div>
-            <div><div class="text-xs text-muted mb-4">Størrelse</div><div class="text-sm font-semibold text-primary">45 ansatte</div></div>
-          </div>
-        </div>
-
-        <!-- Executive Summary -->
-        <div class="report-sec">
-          <div class="report-sec-title">Executive Summary</div>
-          <div class="card mb-12">
-            <p class="text-sm" style="line-height:1.8">Acme A/S har et solidt digitalt fundament, men befinder sig i en kritisk overgangsperiode, hvor AI-modenhed i B2B services-segmentet vokser markant hurtigere end virksomheden pt. adopterer teknologien. Analysen identificerer 3 konkrete risikofaktorer og 5 AI-muligheder med betydelig business case. Virksomhedens stærkeste aktiv er procesmodenhed (82/100), mens AI-adoption (43/100) er den primære blinde vinkel.</p>
-          </div>
-          <div class="g3">
-            <div style="background:var(--green-dim);border:1px solid rgba(16,185,129,.2);border-radius:var(--r-md);padding:16px;text-align:center"><div class="text-xs text-muted mb-4">Styrker</div><div class="font-d" style="font-size:1.5rem;font-weight:800;color:var(--green-light)">3</div></div>
-            <div style="background:var(--red-dim);border:1px solid rgba(239,68,68,.2);border-radius:var(--r-md);padding:16px;text-align:center"><div class="text-xs text-muted mb-4">Risici</div><div class="font-d" style="font-size:1.5rem;font-weight:800;color:var(--red-light)">3</div></div>
-            <div style="background:var(--accent-dim);border:1px solid rgba(20,184,166,.2);border-radius:var(--r-md);padding:16px;text-align:center"><div class="text-xs text-muted mb-4">Muligheder</div><div class="font-d" style="font-size:1.5rem;font-weight:800;color:var(--accent-light)">5</div></div>
-          </div>
-        </div>
-
-        <!-- Dimensions -->
-        <div class="report-sec">
-          <div class="report-sec-title">Dimensionsanalyse</div>
-          <div class="card">
-            <div class="dim-row"><span class="text-sm text-secondary" style="width:160px">Procesmodenhed</span><div class="dim-bar-track"><div class="dim-bar-fill" style="width:82%;background:linear-gradient(90deg,#14b8a6,#3b82f6)"></div></div><span class="font-m text-sm" style="width:36px;text-align:right;color:var(--text-primary)">82</span><span class="badge badge-green ml-auto">Stærk</span></div>
-            <div class="dim-row"><span class="text-sm text-secondary" style="width:160px">Digital infrastruktur</span><div class="dim-bar-track"><div class="dim-bar-fill" style="width:78%;background:linear-gradient(90deg,#14b8a6,#3b82f6)"></div></div><span class="font-m text-sm" style="width:36px;text-align:right;color:var(--text-primary)">78</span><span class="badge badge-green ml-auto">Stærk</span></div>
-            <div class="dim-row"><span class="text-sm text-secondary" style="width:160px">Data-kvalitet</span><div class="dim-bar-track"><div class="dim-bar-fill" style="width:71%;background:linear-gradient(90deg,#14b8a6,#3b82f6)"></div></div><span class="font-m text-sm" style="width:36px;text-align:right;color:var(--text-primary)">71</span><span class="badge badge-muted ml-auto">OK</span></div>
-            <div class="dim-row"><span class="text-sm text-secondary" style="width:160px">Org. parathed</span><div class="dim-bar-track"><div class="dim-bar-fill" style="width:65%;background:linear-gradient(90deg,#14b8a6,#3b82f6)"></div></div><span class="font-m text-sm" style="width:36px;text-align:right;color:var(--text-primary)">65</span><span class="badge badge-muted ml-auto">OK</span></div>
-            <div class="dim-row"><span class="text-sm text-secondary" style="width:160px">Konkurrentsituation</span><div class="dim-bar-track"><div class="dim-bar-fill" style="width:60%;background:linear-gradient(90deg,#14b8a6,#3b82f6)"></div></div><span class="font-m text-sm" style="width:36px;text-align:right;color:var(--text-primary)">60</span><span class="badge badge-muted ml-auto">OK</span></div>
-            <div class="dim-row"><span class="text-sm text-secondary" style="width:160px">Strategisk vision</span><div class="dim-bar-track"><div class="dim-bar-fill" style="width:55%;background:linear-gradient(90deg,#f59e0b,#3b82f6)"></div></div><span class="font-m text-sm" style="width:36px;text-align:right;color:var(--text-primary)">55</span><span class="badge badge-amber ml-auto">Mangelfuld</span></div>
-            <div class="dim-row"><span class="text-sm text-secondary" style="width:160px">Kompetenceprofil</span><div class="dim-bar-track"><div class="dim-bar-fill" style="width:48%;background:linear-gradient(90deg,#f59e0b,#ef4444)"></div></div><span class="font-m text-sm" style="width:36px;text-align:right;color:var(--text-primary)">48</span><span class="badge badge-red ml-auto">Svag</span></div>
-            <div class="dim-row"><span class="text-sm text-secondary" style="width:160px">AI-adoption</span><div class="dim-bar-track"><div class="dim-bar-fill" style="width:43%;background:linear-gradient(90deg,#ef4444,#ef4444)"></div></div><span class="font-m text-sm" style="width:36px;text-align:right;color:var(--text-primary)">43</span><span class="badge badge-red ml-auto">Kritisk</span></div>
-          </div>
-        </div>
-
-        <!-- Risks -->
-        <div class="report-sec">
-          <div class="report-sec-title">Risikoprofil</div>
-          <div class="card">
-            <div class="finding-item">
-              <div class="finding-num">1</div>
-              <div>
-                <div class="flex gap-8 mb-6"><span class="text-sm font-semibold text-primary">AI-native konkurrenter</span><span class="badge badge-red">Høj prioritet</span></div>
-                <p class="text-xs mb-8">Globale og nordiske management consulting firmaer lancerer AI-drevne analysetools der kan producere standardleverancer til 20–30% af nuværende markedspris. Markedet er særligt sårbart for disruption i standardiserede ydelseskategorier.</p>
-                <div class="flex gap-8"><span class="badge badge-muted">Sandsynlighed: Høj</span><span class="badge badge-muted">Tidspres: 12–18 mdr.</span></div>
-              </div>
-            </div>
-            <div class="finding-item">
-              <div class="finding-num" style="background:var(--amber-dim);color:var(--amber-light)">2</div>
-              <div>
-                <div class="flex gap-8 mb-6"><span class="text-sm font-semibold text-primary">Videnssiloer og personafhængighed</span><span class="badge badge-amber">Medium prioritet</span></div>
-                <p class="text-xs mb-8">Institutionel ekspertise er uformaliseret og ikke skalérbar. Analyse viser at &gt;70% af virksomhedens videnskapital er personbundet. Hverken AI-søgbart, struktureret eller tilgængeligt uden nøglepersoner.</p>
-                <div class="flex gap-8"><span class="badge badge-muted">Sandsynlighed: Høj</span><span class="badge badge-muted">Impact: Høj</span></div>
-              </div>
-            </div>
-            <div class="finding-item">
-              <div class="finding-num" style="background:var(--amber-dim);color:var(--amber-light)">3</div>
-              <div>
-                <div class="flex gap-8 mb-6"><span class="text-sm font-semibold text-primary">Talent og kompetence-flygt</span><span class="badge badge-amber">Medium prioritet</span></div>
-                <p class="text-xs mb-8">Manglende AI-kompetencestrategi gør det sværere at tiltrække og fastholde digitalt stærke profiler. Konkurrenter der investerer i AI-uddannelse og -kultur vinder denne kamp.</p>
-                <div class="flex gap-8"><span class="badge badge-muted">Sandsynlighed: Medium</span><span class="badge badge-muted">Tidspres: 12–24 mdr.</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Opportunities (light) -->
-        <div class="report-sec">
-          <div class="report-sec-title">AI-muligheder — Top 2 (Light)</div>
-          <div class="card mb-20">
-            <div class="finding-item">
-              <div class="finding-num">1</div>
-              <div>
-                <div class="flex gap-8 mb-6"><span class="text-sm font-semibold text-primary">AI-assisteret rapport- og præsentationsproduktion</span><span class="badge badge-green">Quick win</span></div>
-                <p class="text-xs mb-8">Implementer AI-workflows til standardrapporter og kundeoplæg. Reducerer produktionstid per rapport med 35–50%. Høj adoption-sandsynlighed pga. umiddelbar ROI.</p>
-                <div class="flex gap-8"><span class="badge badge-muted">⏱ 0–3 måneder</span><span class="badge badge-muted">💰 Est. 8–12 timer/uge sparet</span></div>
-              </div>
-            </div>
-            <div class="finding-item">
-              <div class="finding-num">2</div>
-              <div>
-                <div class="flex gap-8 mb-6"><span class="text-sm font-semibold text-primary">Intelligent CRM og pipeline-analyse</span><span class="badge badge-blue">Strategisk</span></div>
-                <p class="text-xs mb-8">AI-scoring og -prioritering af salgsmuligheder. Automatisk analyse af kommunikationsmønstre og kundehistorik. Historisk forbedring af win-rate: 15–25% i sammenlignelige implementeringer.</p>
-                <div class="flex gap-8"><span class="badge badge-muted">⏱ 3–9 måneder</span><span class="badge badge-muted">💰 +15–25% win-rate</span></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Premium gate -->
-          <div style="position:relative;overflow:hidden;border-radius:var(--r-xl)">
-            <div style="filter:blur(5px);pointer-events:none">
-              <div class="card" style="opacity:.6">
-                <div class="finding-item">
-                  <div class="finding-num">3</div>
-                  <div><div class="text-sm font-semibold text-primary mb-4">AI-drevet videnbase og ekspertise-platform</div><p class="text-xs">Strukturer og skalerliggør virksomhedens samlede...</p></div>
-                </div>
-                <div class="finding-item">
-                  <div class="finding-num">4</div>
-                  <div><div class="text-sm font-semibold text-primary mb-4">Predictive client churn analysis</div><p class="text-xs">Identificer kunder i risiko for...</p></div>
-                </div>
-              </div>
-            </div>
-            <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(7,9,15,0) 0%,rgba(7,9,15,.7) 40%,var(--bg-base) 80%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:28px;text-align:center;z-index:2">
-              <div class="badge badge-accent mb-12">5 yderligere muligheder i premium</div>
-              <button class="btn btn-primary">Bestil premium rapport — 4.995 kr.</button>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Aside -->
-      <div class="report-aside">
-        <div class="card mb-16">
-          <div class="text-xs text-muted mb-8 label">Din score vs benchmark</div>
-          <div class="font-d mb-4" style="font-size:2rem;font-weight:800">74 <span class="text-muted text-sm">/100</span></div>
-          <div class="text-xs text-muted mb-12">Bedre end 61% i B2B Services</div>
-          <div class="progress mb-4"><div class="progress-fill" style="width:74%"></div></div>
-          <div class="flex justify-between text-xs text-muted"><span>Svag (0)</span><span>Benchmark: 64</span><span>Stærk (100)</span></div>
-        </div>
-        <div class="card mb-16">
-          <div class="text-xs text-muted mb-12 label">Kritiske tal</div>
-          <div class="flex justify-between items-center mb-8"><span class="text-xs text-secondary">Svageste dimension</span><span class="badge badge-red">AI-adoption: 43</span></div>
-          <div class="flex justify-between items-center mb-8"><span class="text-xs text-secondary">Stærkeste dimension</span><span class="badge badge-green">Procesmodenhed: 82</span></div>
-          <div class="flex justify-between items-center"><span class="text-xs text-secondary">Tidspres (kritisk)</span><span class="text-xs font-semibold text-red">12–18 mdr.</span></div>
-        </div>
-        <div style="background:linear-gradient(135deg,var(--bg-card),rgba(20,184,166,.04));border:1px solid rgba(20,184,166,.2);border-radius:var(--r-xl);padding:20px">
-          <div class="text-xs text-muted mb-8 label">Opgrader til premium</div>
-          <div class="text-sm font-semibold text-primary mb-8">Fuld analyse inkl.</div>
-          <div class="flex gap-8 mb-6"><span style="color:var(--green-light)">✓</span><span class="text-xs">Alle 7 AI-muligheder + business case</span></div>
-          <div class="flex gap-8 mb-6"><span style="color:var(--green-light)">✓</span><span class="text-xs">Fuldt risikokatalog (12–18 risici)</span></div>
-          <div class="flex gap-8 mb-6"><span style="color:var(--green-light)">✓</span><span class="text-xs">12-måneders prioriteret roadmap</span></div>
-          <div class="flex gap-8 mb-12"><span style="color:var(--green-light)">✓</span><span class="text-xs">60-min. strategimøde inkluderet</span></div>
-          <div class="font-d mb-8" style="font-size:1.375rem;font-weight:800">4.995 kr. <span class="text-muted text-xs">eks. moms</span></div>
-          <button class="btn btn-primary btn-full btn-sm">Bestil nu →</button>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ═══════════════════════════════════════════════
-     SCREEN: ADMIN
-     ═══════════════════════════════════════════════ -->
-<div id="screen-admin" class="screen">
-  <div class="admin-layout">
-    <!-- Admin sidebar -->
-    <nav class="admin-sidebar">
-      <div class="flex gap-8 items-center mb-20 px-2 pt-8">
-        <div class="nav-logo-mark" style="width:24px;height:24px;font-size:.625rem">AI</div>
-        <span class="text-xs font-semibold text-secondary">Admin Panel</span>
-        <span class="badge badge-amber ml-auto" style="font-size:.625rem">DEMO</span>
-      </div>
-      <div class="sb-section">
-        <div class="sb-label">Oversigt</div>
-        <div class="sb-item active"><span class="sb-ico">📊</span> Dashboard</div>
-        <div class="sb-item"><span class="sb-ico">📋</span> Analyser <span class="sb-badge">12</span></div>
-        <div class="sb-item"><span class="sb-ico">👥</span> Leads <span class="sb-badge">34</span></div>
-        <div class="sb-item"><span class="sb-ico">📄</span> Rapporter</div>
-      </div>
-      <div class="sb-section">
-        <div class="sb-label">System</div>
-        <div class="sb-item"><span class="sb-ico">⚙️</span> Indstillinger</div>
-        <div class="sb-item"><span class="sb-ico">🔑</span> Prompts</div>
-        <div class="sb-item"><span class="sb-ico">📦</span> Eksport</div>
-      </div>
-      <div style="margin-top:auto;padding:12px 10px">
-        <button class="btn btn-ghost btn-sm btn-full" onclick="showScreen('landing')" style="justify-content:flex-start">← Tilbage til site</button>
-      </div>
-    </nav>
-
-    <!-- Admin main -->
-    <main class="admin-main">
-      <div class="flex items-center justify-between mb-24">
-        <div>
-          <h2 style="font-size:1.25rem;font-weight:800;letter-spacing:-.02em">Admin Dashboard</h2>
-          <p class="text-xs text-muted">Demo mode · Alle data er fiktive · v1.4.0</p>
-        </div>
-        <div class="flex gap-10">
-          <button class="btn btn-secondary btn-sm">Eksporter →</button>
-          <button class="btn btn-primary btn-sm">Ny analyse +</button>
-        </div>
-      </div>
-
-      <!-- Stats -->
-      <div class="stat-row">
-        <div class="admin-stat">
-          <div class="admin-stat-n">340</div>
-          <div class="admin-stat-l">Analyser i alt</div>
-          <div class="metric-delta delta-up mt-8">↑ +23 denne måned</div>
-        </div>
-        <div class="admin-stat">
-          <div class="admin-stat-n">128</div>
-          <div class="admin-stat-l">Aktive leads</div>
-          <div class="metric-delta delta-up mt-8">↑ +12 denne uge</div>
-        </div>
-        <div class="admin-stat">
-          <div class="admin-stat-n">47</div>
-          <div class="admin-stat-l">Premium rapporter</div>
-          <div class="metric-delta delta-up mt-8">↑ +8 denne måned</div>
-        </div>
-        <div class="admin-stat">
-          <div class="admin-stat-n">234k</div>
-          <div class="admin-stat-l">Omsætning (kr.)</div>
-          <div class="metric-delta delta-up mt-8">↑ +18% MoM</div>
-        </div>
-      </div>
-
-      <!-- Tables -->
-      <div class="g2" style="gap:24px">
-        <!-- Recent analyses -->
-        <div>
-          <div class="flex items-center justify-between mb-16">
-            <h3 style="font-size:.9375rem;font-weight:700">Seneste analyser</h3>
-            <button class="btn btn-ghost btn-sm">Se alle →</button>
-          </div>
-          <div class="card" style="padding:0;overflow:hidden">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Virksomhed</th>
-                  <th>Score</th>
-                  <th>Status</th>
-                  <th>Dato</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Nexus Consulting A/S</td>
-                  <td><span class="font-m text-accent">74</span></td>
-                  <td><span class="badge badge-green">Klar</span></td>
-                  <td class="text-muted">14. mar</td>
-                </tr>
-                <tr>
-                  <td>Meridian Precision A/S</td>
-                  <td><span class="font-m text-red">52</span></td>
-                  <td><span class="badge badge-green">Klar</span></td>
-                  <td class="text-muted">12. mar</td>
-                </tr>
-                <tr>
-                  <td>Vantage Nordic ApS</td>
-                  <td><span class="font-m text-green">88</span></td>
-                  <td><span class="badge badge-green">Klar</span></td>
-                  <td class="text-muted">11. mar</td>
-                </tr>
-                <tr>
-                  <td>Hartmann & Co.</td>
-                  <td><span class="font-m text-red">39</span></td>
-                  <td><span class="badge badge-amber">Review</span></td>
-                  <td class="text-muted">10. mar</td>
-                </tr>
-                <tr>
-                  <td>Corridor Logistics</td>
-                  <td><span class="font-m text-amber">61</span></td>
-                  <td><span class="badge badge-green">Klar</span></td>
-                  <td class="text-muted">09. mar</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Recent leads -->
-        <div>
-          <div class="flex items-center justify-between mb-16">
-            <h3 style="font-size:.9375rem;font-weight:700">Seneste leads</h3>
-            <button class="btn btn-ghost btn-sm">Se alle →</button>
-          </div>
-          <div class="card" style="padding:0;overflow:hidden">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Navn</th>
-                  <th>Titel</th>
-                  <th>Type</th>
-                  <th>Score</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Mads Kristiansen</td>
-                  <td class="text-muted">CEO</td>
-                  <td><span class="badge badge-accent">Varm</span></td>
-                  <td><span class="font-m text-accent">87</span></td>
-                </tr>
-                <tr>
-                  <td>Sofie Holm</td>
-                  <td class="text-muted">Strategidir.</td>
-                  <td><span class="badge badge-blue">Kold</span></td>
-                  <td><span class="font-m text-secondary">43</span></td>
-                </tr>
-                <tr>
-                  <td>Thomas Brandt</td>
-                  <td class="text-muted">CFO</td>
-                  <td><span class="badge badge-accent">Varm</span></td>
-                  <td><span class="font-m text-accent">92</span></td>
-                </tr>
-                <tr>
-                  <td>Laura Raahauge</td>
-                  <td class="text-muted">CTO</td>
-                  <td><span class="badge badge-amber">Middel</span></td>
-                  <td><span class="font-m text-amber">61</span></td>
-                </tr>
-                <tr>
-                  <td>Peter Nørgaard</td>
-                  <td class="text-muted">Partner</td>
-                  <td><span class="badge badge-blue">Kold</span></td>
-                  <td><span class="font-m text-secondary">38</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- System status -->
-      <div class="card mt-24">
-        <div class="flex items-center justify-between mb-16">
-          <h3 style="font-size:.9375rem;font-weight:700">System status</h3>
-          <span class="badge badge-green">● Alle systemer operative</span>
-        </div>
-        <div class="g4">
-          <div style="background:var(--bg-elevated);border-radius:var(--r-md);padding:14px">
-            <div class="text-xs text-muted mb-4">Demo mode</div>
-            <div class="text-sm font-semibold text-green">✓ Aktiv</div>
-          </div>
-          <div style="background:var(--bg-elevated);border-radius:var(--r-md);padding:14px">
-            <div class="text-xs text-muted mb-4">Private API</div>
-            <div class="text-sm font-semibold text-muted">— Ikke tilsluttet</div>
-          </div>
-          <div style="background:var(--bg-elevated);border-radius:var(--r-md);padding:14px">
-            <div class="text-xs text-muted mb-4">Database</div>
-            <div class="text-sm font-semibold text-muted">— Mock data</div>
-          </div>
-          <div style="background:var(--bg-elevated);border-radius:var(--r-md);padding:14px">
-            <div class="text-xs text-muted mb-4">AI Pipeline</div>
-            <div class="text-sm font-semibold text-muted">— Ikke tilsluttet</div>
-          </div>
-        </div>
-        <div class="mt-16 p-3" style="background:var(--amber-dim);border:1px solid rgba(245,158,11,.2);border-radius:var(--r-md);padding:12px">
-          <div class="flex gap-10 items-start">
-            <span>⚠️</span>
-            <div>
-              <div class="text-xs font-semibold text-amber-light mb-2">Demo tilstand aktiv</div>
-              <p class="text-xs text-muted">Dette admin panel kører i demo mode. Alle data er fiktive. For at aktivere den rigtige analyse-motor skal du forbinde Private Core API. Se README for opsætningsinstruktioner.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </main>
-  </div>
-</div>
-
-<!-- ═══════════════════════════════════════════════
-     JAVASCRIPT
-     ═══════════════════════════════════════════════ -->
 <script>
-// ── Screen management ──────────────────────────
-function showScreen(name) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  const el = document.getElementById('screen-' + name);
-  if (el) { el.classList.add('active'); window.scrollTo(0,0); }
+// ════════════════════════════════════════════════
+//  AI OPPORTUNITY ENGINE — estimat-motor (v2)
+//  Simulation nu — designet så den senere kan
+//  udskiftes 1:1 med et ægte AI-kald (se analyze()).
+// ════════════════════════════════════════════════
+
+// ── Datagrundlag ──────────────────────────────
+const BRANCHER = [
+  {id:'raadgivning', label:'Rådgivning & service', base:61},
+  {id:'produktion',  label:'Produktion & industri', base:47},
+  {id:'handel',      label:'Handel & distribution', base:52},
+  {id:'finans',      label:'Finans & forsikring', base:58},
+  {id:'byggeri',     label:'Byggeri & anlæg', base:42},
+  {id:'sundhed',     label:'Sundhed & life science', base:46},
+  {id:'tech',        label:'Software & tech', base:68},
+  {id:'andet',       label:'Andet', base:52}
+];
+const SIZES = [
+  {id:'s1', label:'1–9',    mod:-4, t:120},
+  {id:'s2', label:'10–49',  mod:0,  t:340},
+  {id:'s3', label:'50–249', mod:3,  t:1100},
+  {id:'s4', label:'250+',   mod:5,  t:2600}
+];
+const CHALLENGES = [
+  {id:'vaekst',   label:'Vækst og nye kunder',        mod:1,  dim:'Processer'},
+  {id:'marginer', label:'Marginer og effektivitet',   mod:-1, dim:'Processer'},
+  {id:'folk',     label:'Rekruttering og fastholdelse',mod:-2, dim:'Kompetencer'},
+  {id:'viden',    label:'Viden sidder i for få hoveder',mod:-3, dim:'Data'},
+  {id:'retning',  label:'AI-retning og prioritering', mod:-1, dim:'Ledelse'},
+  {id:'systemer', label:'Systemer der ikke taler sammen',mod:-3, dim:'Teknologi'}
+];
+
+// Risici: [overskrift, beskrivelse, alvorlighed]  — {D}=domæne, {B}=branche
+const RISKS = {
+  faelles: [
+    ['Videnstab i nøglepersoner','En væsentlig del af virksomhedens samlede viden findes kun i enkeltpersoners hoveder og indbakker. Den viden kan hverken skaleres, overdrages eller sættes strøm til — og den forlader bygningen med den næste opsigelse.','krit'],
+    ['Ustruktureret datagæld','Data findes, men i formater og systemer der ikke kan tale sammen. Hvert AI-initiativ vil ramme denne mur, før det leverer værdi — og gælden vokser stille for hver måned.','krit'],
+    ['Ingen ejer af AI-dagsordenen','Uden ét mandat i direktionen ender AI som parallelle pilotprojekter uden retning. Aktivitet forveksles med fremdrift.','hoej'],
+    ['Kompetence-kløft i mellemledelsen','Ledelsen ser potentialet, medarbejderne eksperimenterer — men mellemledelsen, der skal omsætte det til drift, mangler både sprog og værktøjer.','hoej'],
+    ['Skygge-AI uden rammer','Medarbejdere bruger allerede AI-værktøjer privat på virksomhedens data. Uden en klar politik er spørgsmålet ikke om det sker — men hvad der ryger ud.','hoej']
+  ],
+  raadgivning: [['Timeprismodellen under pres','Når AI løser på minutter, hvad der før tog timer, eroderer forretningsmodellen indefra. Konkurrenter, der pakker viden som produkter, sætter prisen — ikke jer.','krit']],
+  produktion:  [['Prediktivt efterslæb','Produktionsdata der kunne forudsige afvigelser og nedbrud ligger ubrugt hen, mens konkurrenter skærer spild og stilstand med data, de har haft lige så længe som jer.','krit']],
+  handel:      [['Marginer tabt i manuel drift','Prissætning, lager og indkøb styres på erfaring og regneark, hvor konkurrenter efterhånden styrer på signaler i realtid. Forskellen lander direkte på bundlinjen.','krit']],
+  finans:      [['Compliance som flaskehals','Regulatoriske krav håndteres manuelt og reaktivt. Det binder dyre timer — og øger paradoksalt nok risikoen for fejl, som automatiseret kontrol ville fange.','krit']],
+  byggeri:     [['Kalkulation på mavefornemmelse','Tilbudsgivning og projektstyring bygger på erfaring frem for data fra egne afsluttede sager. Hver fejlkalkulation er betalt læring, der aldrig genbruges.','krit']],
+  sundhed:     [['Dokumentationsbyrden æder fagligheden','Fagpersoner bruger en voksende andel af tiden på registrering og dokumentation, som AI i dag kan halvere — med højere kvalitet, ikke lavere.','krit']],
+  tech:        [['Udviklingshastighed som ny standard','AI-assisteret udvikling har flyttet baren for, hvor hurtigt features skal leveres. Et team, der ikke har omlagt sin måde at arbejde på, konkurrerer med sidste års hastighed.','krit']],
+  andet:       []
+};
+
+// Muligheder: [overskrift, beskrivelse, timer-faktor, kr/time]
+const OPPS = {
+  faelles: [
+    ['Videnbank med AI-adgang','Saml dokumenter, sager og erfaringer ét sted, og lad organisationen spørge i stedet for at lede. Reducerer genopfindelse og gør nye medarbejdere produktive hurtigere.',0.9,650],
+    ['Automatiseret første-udkast','Tilbud, rapporter, referater og standardsvar som AI-udkast, mennesket godkender. Typisk den hurtigste gevinst med den laveste risiko.',0.7,650],
+    ['Mødeforberedelse og opfølgning','Automatisk forberedelse før og opsamling efter kundemøder — så sælgere og rådgivere bruger tiden på relationen, ikke administrationen.',0.4,750]
+  ],
+  raadgivning: [['Analyse-genbrug på tværs af sager','AI-søgning i tidligere leverancer, så ingen analyse laves to gange. I en rådgivningsvirksomhed er dette ofte det enkeltstående største fund.',1.2,850]],
+  produktion:  [['Prediktiv kvalitet og vedligehold','Brug eksisterende produktionsdata til at forudsige afvigelser dage før de opstår. Værdien ligger i data, I allerede ejer.',1.4,600]],
+  handel:      [['Automatiseret kundeservice-triage','En stor andel af henvendelser følger få mønstre. AI-triage med menneskelig overtagelse giver bedre svartid — ikke dårligere service.',1.1,500]],
+  finans:      [['Automatiseret compliance-kontrol','Løbende maskinel kontrol af sager mod regelsæt, med mennesker på undtagelserne i stedet for det hele.',1.3,800]],
+  byggeri:     [['Datadrevet kalkulation','Tilbud kalibreret mod egne afsluttede sager i stedet for tommelfingerregler. Rammer både hitrate og dækningsgrad.',1.2,700]],
+  sundhed:     [['AI-assisteret dokumentation','Strukturerede udkast til journaler og indberetninger, som fagpersonen godkender. Frigiver tid direkte til kerneopgaven.',1.3,600]],
+  tech:        [['AI-assisteret udviklingsflow','Omlæg udviklingsprocessen omkring AI-værktøjer — review, test, dokumentation. Gevinsten er hastighed uden kvalitetstab.',1.5,900]],
+  andet:       []
+};
+
+const DIMS = ['Data','Processer','Kompetencer','Ledelse','Teknologi'];
+const LOCKED_RISKS = ['Afhængighed af enkeltleverandører i kritiske processer','Datasikkerhed ved AI-værktøjer uden databehandleraftale','Tab af talenter til AI-modne konkurrenter','Beslutningsgrundlag der forældes hurtigere end det opdateres'];
+const LOCKED_OPPS = ['Ledelsesrapportering i realtid','Onboarding halveret med AI-læringsforløb','Kundeindsigt på tværs af alle kontaktpunkter'];
+
+// ── Seeded tilfældighed (samme URL → samme resultat) ──
+function hashStr(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+// ── State ──
+const S = {domain:'', branche:null, size:null, challenge:null, result:null, gateOpen:false};
+
+function cleanDomain(v){
+  return (v||'').trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').split(/[\/?#]/)[0];
+}
+function companyFromDomain(d){
+  const stem = d.split('.')[0].replace(/[-_]/g,' ');
+  return stem.replace(/\b\w/g, c=>c.toUpperCase());
 }
 
-// ── FAQ ────────────────────────────────────────
-function toggleFaq(el) {
-  el.classList.toggle('open');
-}
+// ════════════════════════════════════════════════
+//  analyze() — HER udskiftes simulationen senere
+//  med et ægte AI-kald (serverless endpoint eller
+//  artifact-runtime). Input/return-format bevares.
+// ════════════════════════════════════════════════
+function analyze(domain, branche, size, challenge){
+  const rnd = rng(hashStr(domain + branche.id + size.id));
+  const jitter = Math.round((rnd()-0.5)*10);
+  let score = Math.max(24, Math.min(86, branche.base + size.mod + challenge.mod + jitter));
 
-// ── Form steps ─────────────────────────────────
-let currentStep = 1;
-function nextStep(step) {
-  // Hide all steps
-  [1,2,3].forEach(i => {
-    const el = document.getElementById('form-step-' + i);
-    if (el) el.style.display = 'none';
-    const item = document.getElementById('step-item-' + i);
-    if (item) {
-      item.classList.remove('active','done');
-      if (i < step) item.classList.add('done');
-    }
+  const dims = DIMS.map((name,i)=>{
+    let v = Math.max(15, Math.min(92, score + Math.round((rnd()-0.5)*26)));
+    if (name === challenge.dim) v = Math.max(15, v-9);
+    return {name, v};
   });
-  const target = document.getElementById('form-step-' + step);
-  if (target) { target.style.display = 'block'; target.classList.add('fade-in'); }
-  const activeItem = document.getElementById('step-item-' + step);
-  if (activeItem) activeItem.classList.add('active');
-  currentStep = step;
+
+  const risks = [
+    ...(RISKS[branche.id]||[]).map(r=>({t:r[0], d:r[1], sev:r[2], sort:-1})),
+    ...RISKS.faelles.map(r=>({t:r[0], d:r[1], sev:r[2], sort:rnd()}))
+  ].sort((a,b)=> (a.sev==='krit'?0:1)-(b.sev==='krit'?0:1) || a.sort-b.sort);
+
+  const opps = [...(OPPS[branche.id]||[]), ...OPPS.faelles]
+    .map(o=>{
+      const hours = Math.round(o[2]*size.t*(0.85+rnd()*0.3)/10)*10;
+      const value = Math.round(hours*o[3]/10000)*10000;
+      return {t:o[0], d:o[1], hours, value};
+    });
+
+  return {score, dims, risks, opps};
+}
+
+// ── Flow ──
+function goHome(){showScreen('landing')}
+function showScreen(n){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+n).classList.add('active');
   window.scrollTo(0,0);
 }
-
-// ── Analysis flow ──────────────────────────────
-function startAnalysis() {
-  const consent = document.getElementById('f-consent1');
-  if (!consent || !consent.checked) {
-    alert('Du skal acceptere at vi behandler dine data for at starte analysen.');
-    return;
-  }
-  const company = document.getElementById('f-company')?.value || 'Din virksomhed';
-  showScreen('analyzing');
-  document.getElementById('ana-company-name').innerHTML = 'Analyserer <strong>' + (company || 'din virksomhed') + '</strong>';
-  
-  // Update results screen with company name
-  const badge = document.getElementById('res-company-badge');
-  if (badge) badge.textContent = company || 'Din virksomhed A/S';
-
-  const steps = ['ana-1','ana-2','ana-3','ana-4','ana-5'];
-  const icons = ['⟳','⟳','⟳','⟳','⟳'];
-  const delays = [0, 2200, 4400, 6200, 7800];
-
-  steps.forEach((id, i) => {
-    setTimeout(() => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      // Complete previous
-      if (i > 0) {
-        const prev = document.getElementById(steps[i-1]);
-        if (prev) {
-          prev.classList.remove('running'); prev.classList.add('done');
-          const ico = prev.querySelector('.ana-step-ico');
-          if (ico) ico.textContent = '✓';
-        }
-      }
-      el.classList.remove('pending'); el.classList.add('running');
-      const ico = el.querySelector('.ana-step-ico');
-      if (ico) ico.textContent = '⟳';
-    }, delays[i]);
-  });
-
-  // Complete last step and navigate
-  setTimeout(() => {
-    const last = document.getElementById('ana-5');
-    if (last) {
-      last.classList.remove('running'); last.classList.add('done');
-      const ico = last.querySelector('.ana-step-ico');
-      if (ico) ico.textContent = '✓';
-    }
-    setTimeout(() => showScreen('results'), 600);
-  }, 9400);
-}
-
-// ── Cases ──────────────────────────────────────
-let openCaseId = null;
-function toggleCase(id, cardEl) {
-  document.querySelectorAll('.case-detail').forEach(d => d.classList.remove('open'));
-  document.querySelectorAll('.case-card').forEach(c => c.style.borderColor = '');
-  if (openCaseId === id) { openCaseId = null; return; }
-  const detail = document.getElementById(id);
-  if (detail) { detail.classList.add('open'); detail.scrollIntoView({behavior:'smooth',block:'nearest'}); }
-  if (cardEl) cardEl.style.borderColor = 'var(--accent)';
-  openCaseId = id;
-}
-function closeCase() {
-  document.querySelectorAll('.case-detail').forEach(d => d.classList.remove('open'));
-  document.querySelectorAll('.case-card').forEach(c => c.style.borderColor = '');
-  openCaseId = null;
-}
-
-// ── Scroll to section on landing ──────────────
-function scrollToSection(id) {
+function focusUrl(){
   showScreen('landing');
-  setTimeout(() => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({behavior:'smooth',block:'start'});
-  }, 100);
+  setTimeout(()=>{const el=document.getElementById('hero-url');el.focus();el.scrollIntoView({block:'center',behavior:'smooth'})},60);
+}
+function startFromUrl(e){
+  e.preventDefault();
+  const d = cleanDomain(document.getElementById('hero-url').value);
+  if(!d || !d.includes('.')){alert('Skriv en web-adresse, fx jeresvirksomhed.dk');return}
+  S.domain = d;
+  document.getElementById('cal-domain').textContent = d;
+  showScreen('cal');
 }
 
-// ── Reset form when navigating to it ──────────
-document.getElementById('screen-form')?.addEventListener('transitionend', () => {});
-// Auto-reset steps when form screen activates
-const origShowScreen = showScreen;
-window.showScreen = function(name) {
-  origShowScreen(name);
-  if (name === 'form') {
-    nextStep(1);
-    currentStep = 1;
-  }
-};
+// Kalibrerings-chips
+function buildChips(id, items, key){
+  const box = document.getElementById(id);
+  items.forEach(it=>{
+    const b = document.createElement('button');
+    b.type='button'; b.className='chip'; b.textContent=it.label;
+    b.onclick=()=>{
+      box.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+      b.classList.add('on'); S[key]=it; checkCal();
+    };
+    box.appendChild(b);
+  });
+}
+function checkCal(){
+  const ok = S.branche && S.size && S.challenge;
+  document.getElementById('cal-go').disabled = !ok;
+  document.getElementById('cal-hint').textContent = ok ? 'Klar — analysen tager under et minut' : 'Vælg ét svar i hver gruppe';
+}
+buildChips('chips-branche', BRANCHER, 'branche');
+buildChips('chips-size', SIZES, 'size');
+buildChips('chips-challenge', CHALLENGES, 'challenge');
+
+// Analyse-skærm
+function runAnalysis(){
+  showScreen('ana');
+  document.getElementById('ana-title').textContent = 'Analyserer ' + S.domain;
+  const steps = [
+    'Registrerer ' + S.domain,
+    'Kalibrerer mod benchmark for ' + S.branche.label.toLowerCase(),
+    'Vægter profil: ' + S.size.label + ' ansatte, fokus på ' + S.challenge.label.toLowerCase(),
+    'Matcher 214 risiko- og mulighedsmønstre',
+    'Skriver rapportudkast og forsegler premium-sektioner'
+  ];
+  const box = document.getElementById('ana-steps');
+  box.innerHTML = steps.map((s,i)=>`<div class="ana-step" id="as-${i}"><span class="st">·</span><span>${s}</span></div>`).join('');
+  S.result = analyze(S.domain, S.branche, S.size, S.challenge);
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const delays = reduced ? steps.map((_,i)=>i*60) : [0,1400,3000,4600,6400];
+  const total  = reduced ? 500 : 8200;
+  delays.forEach((d,i)=>setTimeout(()=>{
+    if(i>0){const p=document.getElementById('as-'+(i-1));p.classList.remove('run');p.classList.add('done');p.querySelector('.st').textContent='✓'}
+    const el=document.getElementById('as-'+i);el.classList.add('run');
+    el.querySelector('.st').innerHTML='<span class="spinner">◌</span>';
+  },d));
+  setTimeout(()=>{
+    const l=document.getElementById('as-'+(steps.length-1));l.classList.remove('run');l.classList.add('done');l.querySelector('.st').textContent='✓';
+    setTimeout(renderResult, reduced?100:500);
+  },total);
+}
+
+// Resultat
+function verdictFor(s){
+  if(s>=70) return 'Foran feltet — men med åbne flanker.';
+  if(s>=55) return 'Midt i feltet. Mulighederne er større end risiciene — endnu.';
+  if(s>=40) return 'Bag feltet på afgørende dimensioner. Vinduet er åbent, men det flytter sig.';
+  return 'Kritisk efterslæb. Det vigtigste fund: hvor man starter.';
+}
+function fmtKr(v){return v.toLocaleString('da-DK') + ' kr.'}
+function renderDims(){
+  const r = S.result;
+  document.getElementById('res-dims').innerHTML = r.dims.map((d,i)=>{
+    const open = i<2 || (S.gateOpen && d.name===S.challenge.dim);
+    return `<div class="dim ${open?'':'locked'}" data-dim="${d.name}">
+      <div class="dim-top"><span>${d.name}</span><span>${open ? d.v+' / 100' : 'Forseglet'}</span></div>
+      <div class="dim-bar"><div class="dim-fill" style="width:0" data-w="${open?d.v:34}"></div></div></div>`;
+  }).join('');
+  requestAnimationFrame(()=>setTimeout(()=>{
+    document.querySelectorAll('.dim-fill').forEach(f=>f.style.width=f.dataset.w+'%');
+  },80));
+}
+
+function renderResult(){
+  const r = S.result;
+  document.getElementById('res-title').textContent = 'AI-position — ' + companyFromDomain(S.domain);
+  document.getElementById('res-meta').innerHTML = S.domain + '<br>' + new Date().toLocaleDateString('da-DK',{day:'numeric',month:'long',year:'numeric'}) + ' · Estimat';
+  document.getElementById('res-verdict').textContent = verdictFor(r.score);
+
+  // Dimensioner: 2 åbne, 3 låst
+  renderDims();
+  const gd = document.getElementById('gate-dim');
+  if (gd) gd.textContent = S.challenge.dim;
+
+  // Risici: 2 åbne + resten låst
+  document.getElementById('res-risks').innerHTML = r.risks.slice(0,2).map(x=>`
+    <div class="finding"><div class="finding-top"><h3>${x.t}</h3><span class="tag ${x.sev==='krit'?'tag-risk':'tag-amber'}">${x.sev==='krit'?'Kritisk':'Høj'}</span></div><p>${x.d}</p></div>`).join('');
+  const lockedR = [...r.risks.slice(2).map(x=>x.t), ...LOCKED_RISKS];
+  document.getElementById('res-risks-locked').innerHTML =
+    lockedR.slice(0,4).map(t=>`<div class="locked-row"><span>${t}</span><span class="seal">Forseglet</span></div>`).join('')
+    + `<div class="locked-row"><span>+ ${lockedR.length-4} yderligere fund i det fulde katalog</span><span class="seal">Forseglet</span></div>`;
+
+  // Muligheder: 1 åben m. værdi + resten låst
+  const o = r.opps[0];
+  document.getElementById('res-opps').innerHTML = `
+    <div class="finding"><div class="finding-top"><h3>${o.t}</h3><span class="tag tag-opp">Mulighed</span></div><p>${o.d}</p>
+    <p class="val">Estimeret potentiale: ca. ${o.hours.toLocaleString('da-DK')} timer / ${fmtKr(o.value)} årligt</p></div>`;
+  const lockedO = [...r.opps.slice(1).map(x=>x.t), ...LOCKED_OPPS];
+  document.getElementById('res-opps-locked').innerHTML =
+    lockedO.slice(0,3).map(t=>`<div class="locked-row"><span>${t} — inkl. business case</span><span class="seal">Forseglet</span></div>`).join('');
+
+  // Konkurrent-kort
+  document.getElementById('comp-you-name').textContent = companyFromDomain(S.domain);
+  document.getElementById('comp-you-score').textContent = r.score;
+  document.getElementById('pay-locked-count').textContent = (3 + Math.min(4,lockedR.length) + 3) + '';
+  document.getElementById('pay-head').textContent = 'Rapporten om ' + companyFromDomain(S.domain) + ' findes allerede. I mangler kun at bryde seglet.';
+
+  showScreen('res');
+  document.getElementById('res-score').textContent = r.score;
+  requestAnimationFrame(()=>setTimeout(()=>{
+    document.querySelectorAll('.dim-fill').forEach(f=>f.style.width=f.dataset.w+'%');
+  },80));
+}
+
+// E-mail-gate: åbner udfordrings-dimensionen
+function unlockGate(e){
+  e.preventDefault();
+  const email = document.getElementById('gate-email').value;
+  if(!email) return;
+  S.gateOpen = true; S.email = email;
+  const g = document.getElementById('gate');
+  g.classList.add('done');
+  g.innerHTML = `<h3>Sektionen er åbnet</h3><p class="ok">Dimensionen «${S.challenge.dim}» er åbnet ovenfor, og et link til udkastet er på vej til ${email}.</p>`;
+  renderDims();
+  // TODO (ægte version): POST email + resultat til backend/CRM her.
+}
+
+// Konkurrent-teaser
+function compAdd(e){
+  e.preventDefault();
+  const d = cleanDomain(document.getElementById('comp-url').value);
+  if(!d || !d.includes('.')) return;
+  document.getElementById('comp-them-name').textContent = d;
+  document.getElementById('comp-grid').style.display='grid';
+}
+
+// FAQ + waitlist
+function toggleFaq(el){el.classList.toggle('open')}
+function openWaitlist(kind){
+  const h=document.getElementById('modal-h'), p=document.getElementById('modal-p');
+  if(kind==='forloeb'){h.textContent='Indledende samtale om et strategiforløb';p.textContent='Skriv jer op, så aftaler vi 30 minutter — uforpligtende — om, hvad et forløb kunne se ud som for jer.'}
+  else{h.textContent='Reservér introduktionsprisen';p.textContent='Premium-rapporten åbner om kort tid. Skriv jer op, så holder vi introduktionsprisen på 4.995 kr. til jer — uden forpligtelse.'}
+  document.getElementById('modal-ok').style.display='none';
+  document.getElementById('modal-bg').classList.add('open');
+  setTimeout(()=>document.getElementById('wl-email').focus(),60);
+}
+function closeWaitlist(){document.getElementById('modal-bg').classList.remove('open')}
+document.getElementById('modal-bg').addEventListener('click',e=>{if(e.target.id==='modal-bg')closeWaitlist()});
+function waitlistSubmit(e){
+  e.preventDefault();
+  document.getElementById('modal-ok').style.display='block';
+  // TODO (ægte version): POST e-mail + valgt tier + analyse-resultat til backend/CRM her.
+}
 </script>
 </body>
 </html>
